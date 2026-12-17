@@ -77,6 +77,8 @@ namespace Replay {
     internal static class Host {
         [DllImport("kernel32.dll")]
         static extern uint SetErrorMode(uint mode);
+        [DllImport("kernel32.dll")]
+        static extern uint GetACP();
         [DllImport("kernel32.dll", SetLastError = true)]
         static extern bool SetDefaultDllDirectories(uint flags);
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
@@ -145,7 +147,7 @@ namespace Replay {
                     Application.DoEvents();
                     if (clock.ElapsedMilliseconds > 45000) {
                         voice.AudioReset();
-                        throw new TimeoutException("AudioStop timed out.");
+                        throw new TimeoutException("AudioStop timed out (ANSI code page " + GetACP() + ").");
                     }
                     MsgWaitForMultipleObjectsEx(0, IntPtr.Zero, 20, 0x04FF, 4);
                 }

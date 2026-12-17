@@ -17,14 +17,16 @@ NATIVE = Path(__file__).resolve().parents[1] / "resources/native"
 COMPILER = WINDOWS / "Microsoft.NET/Framework/v4.0.30319/csc.exe"
 
 
-def build_host() -> Path:
-    bundled = NATIVE / "Replay.exe"
+def build_host(*, russian: bool = False) -> Path:
+    bundled = NATIVE / ("Replay.ru.exe" if russian else "Replay.exe")
     if bundled.is_file():
         return bundled
     if os.name != "nt" or not COMPILER.is_file():
         raise ReplayError("Нужна Windows с 32-разрядным компилятором .NET Framework 4.x (csc.exe).")
     sources = [NATIVE / "Host.cs", NATIVE / "Sapi4.cs"]
-    version = hashlib.sha256(b"".join(p.read_bytes() for p in sources)).hexdigest()[:16]
+    manifest = NATIVE / "Chatterbox.manifest"
+    inputs = [*sources, manifest] if russian else sources
+    version = hashlib.sha256(b"".join(p.read_bytes() for p in inputs)).hexdigest()[:16]
     out = HOME / "bin" / f"Replay-{version}.exe"
     if out.is_file():
         return out
@@ -40,6 +42,7 @@ def build_host() -> Path:
             "/r:System.Windows.Forms.dll",
             "/r:System.Web.Extensions.dll",
             f"/out:{temp}",
+            *([f"/win32manifest:{manifest}"] if russian else []),
             *sources,
         ]
         result = subprocess.run(args, cwd=tmp, capture_output=True, creationflags=HIDDEN, timeout=60)
@@ -68,7 +71,9 @@ def _cleanup(session: uuid.UUID) -> None:
 
 
 def invoke(pack: Pack, speech: Pack, settings: dict, params: dict) -> bytes:
-    host = build_host()
+    # Chatterbox expects the system ANSI page to be CP1251. Select it only
+    # for the disposable host, leaving the user's locale and other engines alone.
+    host = build_host(russian=pack.id == "chatterbox")
     session = uuid.uuid4()
     request = {
         "Session": str(session),
