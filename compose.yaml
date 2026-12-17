@@ -10,7 +10,7 @@ x-container: &container
 
 x-worker: &worker
   <<: *container
-  image: sapi4-replay-worker:${REPLAY_TAG:-0.4.0}
+  image: sapi4-replay-worker:${REPLAY_TAG:-0.4.1}
   platform: linux/386
   mem_limit: 1400m
   tmpfs:
@@ -50,7 +50,7 @@ services:
 
   api:
     <<: *container
-    image: sapi4-replay-api:${REPLAY_TAG:-0.4.0}
+    image: sapi4-replay-api:${REPLAY_TAG:-0.4.1}
     build: .
     network_mode: bridge
     mem_limit: 384m

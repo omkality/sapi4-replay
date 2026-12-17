@@ -384,7 +384,7 @@ class App:
         if not missing:
             self._refresh()
             return
-        files = "все недостающие пакеты" if all_packs else ", ".join(p.urls[0].rsplit("/", 1)[-1] for p in missing)
+        files = "все недостающие пакеты" if all_packs else ", ".join(p.filename for p in missing)
         size = sum(p.size for p in missing) / 1_000_000
         msg = (
             f"Загрузить {files} ({size:.1f} МБ)?\n\n"

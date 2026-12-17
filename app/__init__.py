@@ -4,5 +4,5 @@ from app.speech.synthesis import synthesize
 from app.voices.catalog import VOICES, ReplayError
 from app.voices.packages import fetch
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 __all__ = ["VOICES", "ReplayError", "fetch", "synthesize"]

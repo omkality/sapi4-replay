@@ -70,10 +70,11 @@ def cabinet(data: bytes, pack: Pack) -> bytes:
 
 
 def _download(pack: Pack) -> bytes:
+    """Prefer all original sources. The versioned release uses the same pinned bytes."""
     errors = []
-    for url in pack.urls:
+    for url in (*pack.urls, pack.mirror_url):
         try:
-            with urllib.request.urlopen(url, timeout=90) as response:
+            with urllib.request.urlopen(url, timeout=90 if url == pack.mirror_url else 20) as response:
                 data = response.read(pack.size + 1)
             if len(data) == pack.size and hashlib.sha256(data).hexdigest() == pack.sha256:
                 return data
@@ -84,7 +85,7 @@ def _download(pack: Pack) -> bytes:
 
 
 def _read_original(pack: Pack, source: Path | None) -> bytes:
-    filename = pack.urls[0].rsplit("/", 1)[-1]
+    filename = pack.filename
     cache = HOME / "downloads" / filename
     paths = [cache, Path("/imports") / filename] if source is None and os.name != "nt" else [cache]
     if source is not None:

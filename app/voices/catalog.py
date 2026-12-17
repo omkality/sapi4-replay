@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import NamedTuple, NotRequired, TypedDict
 
 CATALOG = Path(__file__).resolve().parents[1] / "resources/catalog"
+VOICE_MIRROR = "https://github.com/omkality/sapi4-replay/releases/download/voices-v1.0.0"
 
 
 class ReplayError(Exception):
@@ -54,6 +55,14 @@ class Pack:
     @property
     def hashes(self) -> dict[str, int]:
         return {self.sha256: self.size, **self.alternate}
+
+    @property
+    def filename(self) -> str:
+        return self.urls[0].rsplit("/", 1)[-1]
+
+    @property
+    def mirror_url(self) -> str:
+        return f"{VOICE_MIRROR}/{self.filename}"
 
 
 @dataclass(frozen=True)
