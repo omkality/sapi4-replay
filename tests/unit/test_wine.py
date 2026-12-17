@@ -7,6 +7,15 @@ from app.speech import wine
 from app.voices.catalog import ReplayError
 
 
+def test_legacy_audio_does_not_initialize_vulkan_on_intel_mac(monkeypatch):
+    monkeypatch.setattr(wine.sys, "platform", "darwin")
+    monkeypatch.setattr("platform.machine", lambda: "x86_64")
+    monkeypatch.delenv("WINEDLLOVERRIDES", raising=False)
+    assert "winevulkan" in wine.wine_env()["WINEDLLOVERRIDES"]
+    monkeypatch.setenv("WINEDLLOVERRIDES", "user-config")
+    assert wine.wine_env()["WINEDLLOVERRIDES"] == "user-config"
+
+
 @pytest.fixture
 def wine_boot(monkeypatch, tmp_path):
     process = Mock(return_value=subprocess.CompletedProcess([], 0))

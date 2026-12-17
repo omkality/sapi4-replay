@@ -1,6 +1,7 @@
 """Invoke the Win32 host through Wine, either locally or in an isolated worker."""
 
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -34,7 +35,12 @@ def wine_env() -> dict[str, str]:
     env = os.environ.copy()
     env["WINEPREFIX"] = env.get("REPLAY_PREFIX", str(HOME / "prefix"))
     env.setdefault("WINEDEBUG", "-all")
-    env.setdefault("WINEDLLOVERRIDES", "mscoree,mshtml=")
+    # SAPI needs no 3D device. Avoid Vulkan enumeration during Wine startup
+    # on virtualized Intel Macs, while respecting explicit user overrides.
+    disabled = "mscoree,mshtml"
+    if sys.platform == "darwin" and platform.machine() == "x86_64":
+        disabled += ",winevulkan,vulkan-1"
+    env.setdefault("WINEDLLOVERRIDES", disabled + "=")
     if not env.get("REPLAY_PREFIX"):
         env.pop("WINEARCH", None)
     # A frozen Python process changes the dynamic library search path. Do
@@ -63,9 +69,10 @@ def prepare_prefix(binary: str, env: dict[str, str]) -> None:
                 check=True,
             )
         except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
-            log.seek(max(0, log.tell() - 1024))
+            log.seek(max(0, log.tell() - 32768))
             detail = log.read().decode("utf-8", errors="replace").strip().splitlines()
-            reason = detail[-1][:250] if detail else str(exc)
+            errors = [line for line in detail if ":err:" in line]
+            reason = "\n".join(errors[-4:])[:1000] or str(exc)
             raise ReplayError(f"Не удалось подготовить профиль Wine. {reason}") from exc
 
 
