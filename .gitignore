@@ -1,0 +1,22 @@
+.local/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.idea/
+.vscode/
+build/
+dist/
+*.egg-info/
+# Legacy components, installers and personal exports stay on this machine.
+*.exe
+*.dll
+*.cab
+*.zip
+*.msi
+*.vce
+*.wav
+*.mp3
+voices/

@@ -1,0 +1,755 @@
+{
+  "spchapi": {
+    "size": 844448,
+    "sha256": "8955ee03217bc2539e2f80e58f51d30aa97e7512d96592f098133c8036e363dd",
+    "urls": [
+      "https://raw.githubusercontent.com/LouisGameDev/Microsoft-Sam-Mary-Mike-TruVoice-WSAPI4/main/spchapi.exe"
+    ],
+    "files": {
+      "speech.dll": "171d545ca7d10188875fcf103b664be2195996bbed2bd4dacfa8cfe827f1a441"
+    },
+    "alternate": {
+      "7b05a46c786c91492d154683259c229aa9456286f688da18d4016d91625bebcc": 847096
+    }
+  },
+  "lhttsrur": {
+    "size": 2998456,
+    "sha256": "a40bdc4dad5e32a2ff449cf53e3135a8ded25c2dacd02a0d8753a6670bb9dc7a",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttsrur.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsrur.exe"
+    ],
+    "files": {
+      "license.txt": "c15cbabfde6cf5828f8dd8c83edad8d53a0871e8093563956d703a91cdbfcae2",
+      "enug2p60.dll": "4086d746c30b2abb31bf1a79921ce80e89a99deb11be08a7f026cf2120428343",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "rurct160.dll": "a3063853304ef909f3571a1a2662f850ba8e30b651115a6fd2457e245f86c2dc",
+      "rureml60.dll": "c6b80558f83fa55c2206772ec5d471300adbeb1c5c3ce60791c824c7753e08dd",
+      "rurg2p60.dll": "a2b4c7fefbb9e2abece7703c54f0a0dcef237b4ea016cb0218fdadd6103acb61",
+      "rurtxt60.dll": "e34bcd0283eab384c8ddb47986dde754b11d01e323aa0e51fc43ca4192e378d9",
+      "rurvf160.dll": "b982203a3f74966333628a5c92c1f3defa62c282810121d1a698b6476b13b4b4",
+      "rurvm160.dll": "b58ce5f92872f0f8070089121a9b2c1800c62fe6c6805eeb43ecbfb05dee88b6",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "ru-RU",
+    "language": "Русский",
+    "example": "Тестирование. Выберите дверь. Сделайте выбор сейчас.",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "RUS_R",
+      "language": "Russian",
+      "text": "{06377F82-D48E-11d1-B17B-0020AFED142E}",
+      "email": "{06377F83-D48E-11d1-B17B-0020AFED142E}"
+    },
+    "voices": {
+      "svetlana": {
+        "name": "Svetlana",
+        "mode": "06377f80-d48e-11d1-b17b-0020afed142e",
+        "speed": [80, 128, 218],
+        "pitch": [125, 158, 200],
+        "gender": "Female"
+      },
+      "boris": {
+        "name": "Boris",
+        "mode": "06377f81-d48e-11d1-b17b-0020afed142e",
+        "speed": [80, 128, 218],
+        "pitch": [68, 84, 105],
+        "gender": "Male"
+      }
+    }
+  },
+  "msttsl": {
+    "size": 7674104,
+    "sha256": "c87f9a489e53d250cb4ed5574af243c35db1a859e2a266e2d9d0d3b241513d5e",
+    "urls": [
+      "https://raw.githubusercontent.com/LouisGameDev/Microsoft-Sam-Mary-Mike-TruVoice-WSAPI4/main/msttsl.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/Microsoft/Voices/msttsl.exe"
+    ],
+    "files": {
+      "female.cfg": "5a2b7d9e47e555c4ae5d2b58f20e37c789ecf1136eb50cb06fc8d7ebd43396fc",
+      "female.vce": "24aacb9a15a7fbcb72b26ea54c03f593e6a8b4f757145582ab0833c00462171f",
+      "female8.cfg": "3b3262cb63a2027bb1340a21be4c937f87a59d404ab3f627c5b314c753de1670",
+      "female8.vce": "8b16997893b01b6e1ff42b10ca12f5ce21b22aaebeb2262f17d809e2305e9e53",
+      "male.cfg": "a2de20cbd52e3df9937829c7e5ac16ea70245447abbe444719db396cac7cd911",
+      "male.vce": "516716a1b9ef27c44acdab6f1610f4cc3a0cc7a368b4e4607a87a147255990f0",
+      "male8.cfg": "fd1efc933e79449af855ee63a748420090f932c6a6018ddddded50a99c46471d",
+      "male8.vce": "da5b69e296d4b0766c4bf903d72177a48803d0031829fedb79f300f2e15acdad",
+      "msttssyn.dll": "a8a2ddb9b82b4325e1315f481302cd5ba9edcf3742425ed582370f1b3940f731",
+      "sam.cfg": "63d67120fab657fe2fa995e0131734397a73e9e55497567d34cdc188fcc86a89",
+      "sam.vce": "7ebd8216f022db406c11064af11109d80c62d162db3ee6aef388e51fd90579b7"
+    },
+    "engine": "Microsoft TTS",
+    "locale": "en-US",
+    "language": "Английский · США",
+    "example": "Hello! Welcome to the world of speech synthesis.",
+    "library": "msttssyn.dll",
+    "class_id": "e0725551-286f-11d0-8e73-00a0c9083363",
+    "voices": {
+      "mary": {
+        "name": "Mary",
+        "mode": "c77c5170-2867-11d0-847b-444553540000",
+        "speed": [30, 170, 510],
+        "pitch": [84, 169, 338]
+      },
+      "mary-phone": {
+        "name": "Mary (for Telephone)",
+        "mode": "c77c51d0-2867-11d0-847b-444553540000",
+        "speed": [30, 170, 510],
+        "pitch": [84, 169, 338]
+      },
+      "mike": {
+        "name": "Mike",
+        "mode": "c77c5160-2867-11d0-847b-444553540000",
+        "speed": [30, 170, 510],
+        "pitch": [56, 113, 226]
+      },
+      "mike-phone": {
+        "name": "Mike (for Telephone)",
+        "mode": "c77c51c0-2867-11d0-847b-444553540000",
+        "speed": [30, 170, 510],
+        "pitch": [56, 113, 226]
+      },
+      "sam": {
+        "name": "Sam",
+        "mode": "c5c35d60-da44-11d1-b1f1-0000f803e456",
+        "speed": [30, 150, 450],
+        "pitch": [50, 100, 200]
+      },
+      "female-whisper": {
+        "name": "Female Whisper",
+        "mode": "8e127230-726e-11d1-b1cb-0000f803e456",
+        "speed": [30, 170, 510],
+        "pitch": [84, 169, 338]
+      },
+      "mary-space": {
+        "name": "Mary in Space",
+        "mode": "d97e9f61-0fb9-11d2-b201-0000f803e456",
+        "speed": [30, 170, 510],
+        "pitch": [84, 169, 338]
+      },
+      "mary-hall": {
+        "name": "Mary in Hall",
+        "mode": "d97e9f62-0fb9-11d2-b201-0000f803e456",
+        "speed": [30, 170, 510],
+        "pitch": [84, 169, 338]
+      },
+      "mary-stadium": {
+        "name": "Mary in Stadium",
+        "mode": "d97e9f60-0fb9-11d2-b201-0000f803e456",
+        "speed": [30, 170, 510],
+        "pitch": [84, 169, 338]
+      },
+      "robosoft-six": {
+        "name": "RoboSoft Six",
+        "mode": "d97e9f68-0fb9-11d2-b201-0000f803e456",
+        "speed": [30, 130, 390],
+        "pitch": [50, 100, 200]
+      },
+      "robosoft-five": {
+        "name": "RoboSoft Five",
+        "mode": "d97e9f67-0fb9-11d2-b201-0000f803e456",
+        "speed": [30, 130, 390],
+        "pitch": [60, 120, 240]
+      },
+      "robosoft-four": {
+        "name": "RoboSoft Four",
+        "mode": "d97e9f66-0fb9-11d2-b201-0000f803e456",
+        "speed": [30, 170, 510],
+        "pitch": [84, 169, 338]
+      },
+      "male-whisper": {
+        "name": "Male Whisper",
+        "mode": "8e127232-726e-11d1-b1cb-0000f803e456",
+        "speed": [30, 170, 510],
+        "pitch": [56, 113, 226]
+      },
+      "robosoft-one": {
+        "name": "RoboSoft One",
+        "mode": "b674ffb0-a161-11d1-9019-006097b010e2",
+        "speed": [30, 130, 390],
+        "pitch": [37, 75, 150]
+      },
+      "robosoft-two": {
+        "name": "RoboSoft Two",
+        "mode": "b674ffb0-a161-11d1-9019-006097b010e3",
+        "speed": [30, 130, 390],
+        "pitch": [60, 120, 240]
+      },
+      "robosoft-three": {
+        "name": "RoboSoft Three",
+        "mode": "b674ffb0-a161-11d1-9019-006097b010e6",
+        "speed": [30, 170, 510],
+        "pitch": [56, 113, 226]
+      },
+      "mike-hall": {
+        "name": "Mike in Hall",
+        "mode": "b674ffb0-a161-11d1-9019-006097b010e5",
+        "speed": [30, 170, 510],
+        "pitch": [56, 113, 226]
+      },
+      "mike-stadium": {
+        "name": "Mike in Stadium",
+        "mode": "b674ffb0-a161-11d1-9019-006097b010e4",
+        "speed": [30, 170, 510],
+        "pitch": [56, 113, 226]
+      },
+      "mike-space": {
+        "name": "Mike in Space",
+        "mode": "b674ffb0-a161-11d1-9019-006097b010e7",
+        "speed": [30, 170, 510],
+        "pitch": [56, 113, 226]
+      }
+    }
+  },
+  "msttsv": {
+    "size": 2649824,
+    "sha256": "3fc0cfc8a10e9fcca742495986a4dbffdc9b6b0fbc6ba1d8210cfcb529f3a657",
+    "urls": [
+      "https://datajake.braillescreen.net/TTS/SAPI/Microsoft/Voices/msttsv.exe"
+    ],
+    "files": {
+      "brutus.vce": "649fba4394ad9a054df75faecb2152521827ac6c18c04e291d027b0d5b129183",
+      "freddy.vce": "d8ce24c714e740855f9fb0f15e19d34f3623d9acf291c3ee547c9da1a46f1d2f",
+      "msttssyn.dll": "a8a2ddb9b82b4325e1315f481302cd5ba9edcf3742425ed582370f1b3940f731"
+    },
+    "requires": "msttsl",
+    "engine": "Microsoft TTS",
+    "locale": "en-US",
+    "language": "Английский · США",
+    "example": "This is a test of the speech synthesizer.",
+    "library": "msttssyn.dll",
+    "class_id": "e0725551-286f-11d0-8e73-00a0c9083363",
+    "voices": {
+      "brutus": {
+        "name": "Brutus",
+        "mode": "4f5091d0-757c-11d1-8ffa-006097b010e2",
+        "speed": [30, 170, 510],
+        "pitch": [40, 80, 160]
+      },
+      "freddy": {
+        "name": "Freddy",
+        "mode": "4f5091d4-757c-11d1-8ffa-006097b010e2",
+        "speed": [30, 170, 510],
+        "pitch": [79, 158, 316]
+      }
+    }
+  },
+  "tv_enua": {
+    "size": 1021232,
+    "sha256": "709936902951fb684d0a03a561fb7fd41c5e6f81ecd60d326809db66eb659331",
+    "urls": [
+      "https://tmafe.com/downloads/tts/tv_enua.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/tv_enua.exe",
+      "https://raw.githubusercontent.com/LouisGameDev/Microsoft-Sam-Mary-Mike-TruVoice-WSAPI4/main/tv_enua.exe"
+    ],
+    "files": {
+      "msvcp50.dll": "91cd76f9fa3b25008decb12c005c194bdf66c8d6526a954de7051bec9aae462a",
+      "tv_enua.dll": "e0beb19c3536561f603474e3d5e3c3dff341745d317bc4d1463e2abf182bb18d"
+    },
+    "engine": "L&H TruVoice",
+    "locale": "en-US",
+    "language": "Английский · США",
+    "example": "Hello there! How are you today?",
+    "library": "tv_enua.dll",
+    "class_id": "ca141fd0-ac7f-11d1-97a3-0060082730ff",
+    "voices": {
+      "peter-us": {
+        "name": "Peter",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273000",
+        "speed": [50, 150, 250],
+        "pitch": [50, 85, 400]
+      },
+      "sidney": {
+        "name": "Sidney",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273001",
+        "speed": [50, 150, 250],
+        "pitch": [50, 50, 400]
+      },
+      "eddie": {
+        "name": "Eddie",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273002",
+        "speed": [50, 150, 250],
+        "pitch": [50, 125, 400]
+      },
+      "douglas": {
+        "name": "Douglas",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273003",
+        "speed": [50, 150, 250],
+        "pitch": [50, 73, 400]
+      },
+      "biff": {
+        "name": "Biff",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273004",
+        "speed": [50, 150, 250],
+        "pitch": [50, 129, 400]
+      },
+      "amos": {
+        "name": "Amos",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273005",
+        "speed": [50, 120, 250],
+        "pitch": [50, 89, 400]
+      },
+      "melvin": {
+        "name": "Melvin",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273006",
+        "speed": [50, 150, 250],
+        "pitch": [50, 117, 400]
+      },
+      "alex": {
+        "name": "Alex",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273007",
+        "speed": [50, 150, 250],
+        "pitch": [50, 203, 400]
+      },
+      "wanda": {
+        "name": "Wanda",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273008",
+        "speed": [50, 150, 250],
+        "pitch": [50, 208, 400]
+      },
+      "julia": {
+        "name": "Julia",
+        "mode": "ca141fd0-ac7f-11d1-97a3-006008273009",
+        "speed": [50, 150, 250],
+        "pitch": [50, 152, 400]
+      }
+    }
+  },
+  "lhttseng": {
+    "size": 2672904,
+    "sha256": "a7350e4e2e0ffb22dfa8386791b3de6a1951c8d4e53fade5f0302f84cb01b4f8",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttseng.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttseng.exe"
+    ],
+    "files": {
+      "license.txt": "46962b62f7360ad1be4e9550ca9015ff4658e04036a7f55c14880fcd562676f1",
+      "engct160.dll": "fdc98697c6c6d1d80e42a8f95c37c5b5e7f1ca606dfe9b56565d4d88979b87c3",
+      "engeml60.dll": "1e0492f2ef8b73e7f141687a10ce899505f0fc56f692d051a9818440ca23972a",
+      "engg2p60.dll": "14ac4868090b355b7d3c9e385c74c13bbd3a17a35f33a7f45448563a23c8f421",
+      "engtxt60.dll": "45d8b01842bc85bb1856b44b4047961eedc1c32abc3c82219e2445d397834021",
+      "engvf160.dll": "c793503d78c269b9312f09ed132ccd02351765f624f6eb37e0e298a98dd25520",
+      "engvm160.dll": "b9ffe2236cbae580d6000e91740e7ee23404480f1179736fa5450c4b78046c67",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "en-GB",
+    "language": "Английский · Британия",
+    "example": "Good morning. Welcome to London.",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "ENG_GB",
+      "language": "British English",
+      "text": "{227A0E42-A92A-11d1-B17B-0020AFED142E}",
+      "email": "{227A0E43-A92A-11d1-B17B-0020AFED142E}"
+    },
+    "voices": {
+      "carol": {
+        "name": "Carol",
+        "mode": "227a0e40-a92a-11d1-b17b-0020afed142e",
+        "speed": [120, 180, 330],
+        "pitch": [130, 170, 210],
+        "gender": "Female"
+      },
+      "peter-uk": {
+        "name": "Peter",
+        "mode": "227a0e41-a92a-11d1-b17b-0020afed142e",
+        "speed": [120, 180, 330],
+        "pitch": [65, 85, 105],
+        "gender": "Male"
+      }
+    }
+  },
+  "lhttsged": {
+    "size": 2296520,
+    "sha256": "410f47d1c4f07a29fbf8e14d9d7d76fe9eb80ff0b4547f53ca433af21cf211ba",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttsged.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsged.exe"
+    ],
+    "files": {
+      "license.txt": "a9f0ea44a1deca47eb0c106419e2b62e7221230135e50754191a308ead87b5b9",
+      "gedct160.dll": "93770094a55c157531b872e6a1574354b084a6f7dbf912d999dab5429e284eb2",
+      "gedeml60.dll": "f7a4eb42c2409be5d7054c7e2cd1d0e9717d6b1a93eef2aef656da3caf09d3d6",
+      "gedg2p60.dll": "7b19ed55b3dcb295ffcc47614cc321385e9007764314ed20137828885fbda598",
+      "gedtxt60.dll": "6950d950e5adb564daea7f76b277bf43f48f8e3fecb202bcff9ea825aeae2d7c",
+      "gedvf160.dll": "46e066d16d93d94f7c03c5ab595e6bb51a157397cf42c1bc8ae87d82d27ef9cb",
+      "gedvm160.dll": "2b272cbb87bdc870073d2c3c85c33eb177a4c6ab61c71271c234ba2ccb67bc69",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "de-DE",
+    "language": "Немецкий",
+    "example": "Guten Tag, wie geht es Ihnen?",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "GER_D",
+      "language": "German",
+      "text": "{3A1FB762-A92B-11d1-B17B-0020AFED142E}",
+      "email": "{3A1FB763-A92B-11d1-B17B-0020AFED142E}"
+    },
+    "voices": {
+      "anna": {
+        "name": "Anna",
+        "mode": "3a1fb760-a92b-11d1-b17b-0020afed142e",
+        "speed": [92, 131, 237],
+        "pitch": [130, 160, 200],
+        "gender": "Female"
+      },
+      "stefan": {
+        "name": "Stefan",
+        "mode": "3a1fb761-a92b-11d1-b17b-0020afed142e",
+        "speed": [86, 122, 220],
+        "pitch": [65, 85, 110],
+        "gender": "Male"
+      }
+    }
+  },
+  "lhttsfrf": {
+    "size": 2354376,
+    "sha256": "cd9f3e92a1d9f91a58c7e0cfc3f7f6a3f496a7964986177ccd92d715f94e4ea9",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttsfrf.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsfrf.exe"
+    ],
+    "files": {
+      "license.txt": "6b84cd67b01b39d66d33fdf99562691c0537cd57233f3bec44e467f1c98a9e24",
+      "frfct160.dll": "c9ae578a03e9a943db35dc7c3bf67719c0ac8f1b4d3dc3f64c0355166017a71c",
+      "frfeml60.dll": "c4a60895ab76122a9e12b475840cd6cc1591bfc4e64f8ac46962a4e33995b729",
+      "frfg2p60.dll": "f387628b2b1b7d9b74307be77f2f67e3c4880703bdfade4c94e6af5c822d2adb",
+      "frftxt60.dll": "e0b374c62f4426ef8481ebc5bde933e35aeb91fb966bfaa39317bff35086fd0b",
+      "frfvf160.dll": "bdde2cfe77cd0e14fe362bef0d567b96645b7b13b54d21af91b0f6623ee7e058",
+      "frfvm160.dll": "62a6e8c251ce9f07fcf049a0e74169c5403feb00a635059c80529b25225d9ade",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "fr-FR",
+    "language": "Французский",
+    "example": "Bonjour, comment allez-vous ?",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "FRE_F",
+      "language": "French",
+      "text": "{0879A4E2-A92C-11d1-B17B-0020AFED142E}",
+      "email": "{0879A4E3-A92C-11d1-B17B-0020AFED142E}"
+    },
+    "voices": {
+      "veronique": {
+        "name": "Véronique",
+        "mode": "0879a4e0-a92c-11d1-b17b-0020afed142e",
+        "speed": [106, 156, 298],
+        "pitch": [126, 159, 200],
+        "gender": "Female"
+      },
+      "pierre": {
+        "name": "Pierre",
+        "mode": "0879a4e1-a92c-11d1-b17b-0020afed142e",
+        "speed": [106, 156, 298],
+        "pitch": [63, 79, 100],
+        "gender": "Male"
+      }
+    }
+  },
+  "lhttsspe": {
+    "size": 2479288,
+    "sha256": "5a9ecb7b4dc8b05569574fe40772183becc3e8953fa4839f8b2b67c20f89e0d9",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttsspe.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsspe.exe"
+    ],
+    "files": {
+      "license.txt": "a7c2c69bf6ed6530e0be80173ebd45a3f8a24c577ce28794be4648748d39ce80",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "spect160.dll": "3262745314a7272df3a4d754013123530a49e4f10c9531a9d6420fea1c37fe90",
+      "speeml60.dll": "32a4778d27dfc9624df8cda00524f8e0f0aebdc0ea4c55891d251b8770a65a8b",
+      "speg2p60.dll": "60981bd057ea55c7273e61c043916558be1785eaced23ab85d25746452bc7ae5",
+      "spetxt60.dll": "fe1cab45299fd341bedd04445537f4a7d294ad4cce03e977bb787a56b996d44d",
+      "spevf160.dll": "64a5db3717a6ebd17da95746183cbc65ab3f7efee4905fa56979ee2a452d9840",
+      "spevm160.dll": "4392b85bb9f794b33ea7b50c62b23563835ad9e73b0ba7fcae56795c3a9e5f56",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "es-ES",
+    "language": "Испанский",
+    "example": "Hola, buenos días. ¿Cómo estás?",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "SPA_E",
+      "language": "Spanish",
+      "text": "{2CE326E2-A935-11d1-B17B-0020AFED142E}",
+      "email": "{2CE326E3-A935-11d1-B17B-0020AFED142E}"
+    },
+    "voices": {
+      "carmen": {
+        "name": "Carmen",
+        "mode": "2ce326e0-a935-11d1-b17b-0020afed142e",
+        "speed": [95, 136, 225],
+        "pitch": [141, 178, 223],
+        "gender": "Female"
+      },
+      "julio": {
+        "name": "Julio",
+        "mode": "2ce326e1-a935-11d1-b17b-0020afed142e",
+        "speed": [95, 136, 225],
+        "pitch": [79, 100, 125],
+        "gender": "Male"
+      }
+    }
+  },
+  "lhttsiti": {
+    "size": 2071752,
+    "sha256": "e00a7d56519d4f1de2930fc3e6585ebe23eb683010bac9307495dccbee470c72",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttsiti.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsiti.exe"
+    ],
+    "files": {
+      "license.txt": "44ff38ea7ad51380ab34c7e5b927243e55fd8111ef2051802417061d763f3310",
+      "itict160.dll": "b0cedb620ce8a80bdfbd1296b3006d971ab776a7ea287f140cc4e69e8fa665fb",
+      "itieml60.dll": "5a934bd6d56f576668e2946997c41b84117713c3c6715bdea7aba5947db88648",
+      "itig2p60.dll": "aaaf2bf1034edef56da33532e64df15998bc4c933bc8267f8faeeebc928b3b6b",
+      "ititxt60.dll": "0ee774bd8e4c7eba65601f53d17557f0019d51b70e3521d879cf1922bc49f240",
+      "itivf160.dll": "cbe11473e086da1f9033dd352328112248e8855df51a255eb009f7b2c357fac5",
+      "itivm160.dll": "437e1f8d5bab5f55b48290512289d50aed80b92a1649c3d6411f708dab0ffba0",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "it-IT",
+    "language": "Итальянский",
+    "example": "Buongiorno, come stai?",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "ITA_I",
+      "language": "Italian",
+      "text": "{7EF71702-A92D-11d1-B17B-0020AFED142E}",
+      "email": "{7EF71703-A92D-11d1-B17B-0020AFED142E}"
+    },
+    "voices": {
+      "barbara": {
+        "name": "Barbara",
+        "mode": "7ef71700-a92d-11d1-b17b-0020afed142e",
+        "speed": [130, 170, 210],
+        "pitch": [131, 165, 206],
+        "gender": "Female"
+      },
+      "stefano": {
+        "name": "Stefano",
+        "mode": "7ef71701-a92d-11d1-b17b-0020afed142e",
+        "speed": [130, 170, 210],
+        "pitch": [70, 85, 108],
+        "gender": "Male"
+      }
+    }
+  },
+  "lhttsdun": {
+    "size": 2712264,
+    "sha256": "19dde3525a1e50c920daa858286f049d67438c226edf68fdab5a1d1ece6a3969",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttsdun.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsdun.exe"
+    ],
+    "files": {
+      "license.txt": "78c72aa8ba40d316b37a4893b647b80e5b67a1da1bc41c5483b95816136e08ca",
+      "dunct160.dll": "df89f3c94433a3926c24e45d65505a7f1497a11f7536bee261003ea7c9ea0741",
+      "duneml60.dll": "cc3d9edb02602626ade3c803e7b6b1666b39c4bc17e098b8dab3b64008725e3f",
+      "dung2p60.dll": "bc03a64a591932f01a6e49fa6cd9fbd1fcf325cf5f348fbd2eef7675a23b0a06",
+      "duntxt60.dll": "2a68d9d5f89cf2ffb8a4b6af763f4febe03a9485700f6ab6d75206f274722a4f",
+      "dunvf160.dll": "65fb499e10a801a5cd9bb6def0e185b11bdb0e374582ad2472cdc5a71ce131fb",
+      "dunvm160.dll": "cd11ca6a20f4722c1f08ab692d5fe0f29fdc18d2ccaea78b91d9f9c5a340c5ec",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "nl-NL",
+    "language": "Нидерландский",
+    "example": "Hallo, hoe gaat het met je?",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "DUT_N",
+      "language": "Dutch",
+      "text": "{A0DDCA42-A92C-11d1-B17B-0020AFED142E}",
+      "email": "{A0DDCA43-A92C-11d1-B17B-0020AFED142E}"
+    },
+    "voices": {
+      "karen": {
+        "name": "Karen",
+        "mode": "a0ddca40-a92c-11d1-b17b-0020afed142e",
+        "speed": [81, 114, 204],
+        "pitch": [130, 165, 206],
+        "gender": "Female"
+      },
+      "hans": {
+        "name": "Hans",
+        "mode": "a0ddca41-a92c-11d1-b17b-0020afed142e",
+        "speed": [81, 114, 204],
+        "pitch": [68, 86, 109],
+        "gender": "Male"
+      }
+    }
+  },
+  "lhttsptb": {
+    "size": 2514648,
+    "sha256": "9f6c247fd0e9d297b5574c14d3851e5ebd191851c269f46baf7a5f312bd03e2b",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttsptb.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsptb.exe"
+    ],
+    "files": {
+      "license.txt": "dca2507bdfd77e79bee7fcb847740406ed0d874f0eec3e97c3c88dbf266984b5",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "ptbct160.dll": "a4236ddf23649422f2c3f14ed5f059fa15e5583dfc2a3c591222e08f6919997e",
+      "ptbeml60.dll": "e6dc09c41a487acd53e06aca8cb3b623b5ee01a096c2ec9ba7aa8f9e221cd73b",
+      "ptbg2p60.dll": "262c1502802b6e8a66e0191b2a8214535e276606dd507c9494bbd6590573c630",
+      "ptbtxt60.dll": "ac61c2d6abf352a2f3b38b54a1009bb1a927f7606e610be84e0143b38019d1a7",
+      "ptbvf160.dll": "dcb4f940ef45873b0d3d5f016b4fd8c2392b3568c16ff4cbb4e4a24130c1bc42",
+      "ptbvm160.dll": "34b5b8bc441cd8e593486b58c1b66b8d0ba9f51752dbdb75a5835c1f7d4cfb9b",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "pt-BR",
+    "language": "Португальский · Бразилия",
+    "example": "Olá, como você está?",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "POR_BRA",
+      "language": "Brazilian Portuguese",
+      "text": "{8AA08CA2-A1AE-11d3-9BC5-00A0C967A2D1}",
+      "email": "{8AA08CA3-A1AE-11d3-9BC5-00A0C967A2D1}"
+    },
+    "voices": {
+      "juliana": {
+        "name": "Juliana",
+        "mode": "8aa08ca0-a1ae-11d3-9bc5-00a0c967a2d1",
+        "speed": [91, 129, 194],
+        "pitch": [130, 190, 295],
+        "gender": "Female"
+      },
+      "alexandre": {
+        "name": "Alexandre",
+        "mode": "8aa08ca1-a1ae-11d3-9bc5-00a0c967a2d1",
+        "speed": [91, 129, 194],
+        "pitch": [65, 85, 140],
+        "gender": "Male"
+      }
+    }
+  },
+  "lhttsjpj": {
+    "size": 3151056,
+    "sha256": "a70965283371cd050546222496a6347268924513b9cac823c9c2ef2e31ef1818",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttsjpj.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsjpj.exe"
+    ],
+    "files": {
+      "license.txt": "20f8db6a2e9afef6c087bec1bc38b67bd0dd91e6c4066db4e45dfaf404d0e75a",
+      "jpjct160.dll": "ebcb76e99284ee22f6cfbc87f7d31f0de72a34b4a61a571a1e8602ca9882272c",
+      "jpjeml60.dll": "8a19321a4e1ca8aaa55bd454049d21812a1edadccde1d770189fd12ef8b8f674",
+      "jpjg2p60.dll": "7c99f6e2648774b9fcccce1ddff9247e32befdc241d333acffc74597fa5fbb34",
+      "jpjprs60.dll": "a564d0aea29ea85ce98e52426a82ca7fbfd47c40a2cebf9a24f4c6218d39408f",
+      "jpjtxt60.dll": "68eb7a3699918a7b98e4f019e983b5e06d2e7e884688e32f257dd424b5a3d658",
+      "jpjvf160.dll": "c1968b43cc561f5baa74bfbc8a8405bc39952d328b20391647bc59d886b7634e",
+      "jpjvm160.dll": "774f3b5b8f6eb38f33a69f219a31f8357487374975a82b49f35856ef0525f10c",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "ja-JP",
+    "language": "Японский",
+    "example": "こんにちは、今日はいい天気ですね。",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "JPN_J",
+      "language": "Japanese",
+      "text": "{A778E062-A936-11d1-B17B-0020AFED142E}",
+      "email": "{A778E063-A936-11d1-B17B-0020AFED142E}"
+    },
+    "voices": {
+      "naoko": {
+        "name": "Naoko",
+        "mode": "a778e060-a936-11d1-b17b-0020afed142e",
+        "speed": [95, 140, 270],
+        "pitch": [130, 170, 210],
+        "gender": "Female"
+      },
+      "kenji": {
+        "name": "Kenji",
+        "mode": "a778e061-a936-11d1-b17b-0020afed142e",
+        "speed": [95, 140, 270],
+        "pitch": [75, 100, 123],
+        "gender": "Male"
+      }
+    }
+  },
+  "lhttskok": {
+    "size": 3183312,
+    "sha256": "6a5e57a3fa3f336166fc81abd78ae801260ad2860c846fec7f2748103a30a582",
+    "urls": [
+      "https://tmafe.com/downloads/tts/lhttskok.exe",
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttskok.exe"
+    ],
+    "files": {
+      "license.txt": "1c4c79e1a0cde838cd84fb1533019e237e87a9890fbf9fa7cf7fd59a080a0516",
+      "enug2p60.dll": "4086d746c30b2abb31bf1a79921ce80e89a99deb11be08a7f026cf2120428343",
+      "kokct160.dll": "1a199846bc32996cf959b2c945efb005ec932de5369c40a1253bce101d3146b7",
+      "kokeml60.dll": "d86e1ed00eb7df6f9b2c98f65542fd133c133ef17690ad2dfb161fc81d55ec36",
+      "kokg2p60.dll": "714158ea1d54c11a67c1903dd42fb7bf762d05e15730a0e4b7baf8bc8ed71901",
+      "koktxt60.dll": "fdad34deb1af9bb8e991c5239e6a3ffb473611cb0b4ddcdc1fbddac161bc8891",
+      "kokvf160.dll": "f91dbed8ec89cf583ee27387efc889d77831e38eb13688fdeab81a44ff802052",
+      "kokvm160.dll": "48e0ed012fa55344fced9d49858eaa7d64c4a58b5535315d37351948c2c082ee",
+      "lhsapi30.dll": "d0672bd28165f209e67757c91df8a54e12d47293a5460b2cd5f0fd5ff2b680e0",
+      "ttsdct32.dll": "e2b15a9b022a83d0d7fc0fe541c1fac0b9c5f0d5ff9ef4f3c8923051b0cc183f",
+      "ttsmgr32.dll": "d16c49f9df595073c98f52c4b23264ccf3aebbb681c3931dd9f577043aaef1ec"
+    },
+    "engine": "L&H TTS3000",
+    "locale": "ko-KR",
+    "language": "Корейский",
+    "example": "안녕하세요. 만나서 반갑습니다.",
+    "library": "lhsapi30.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "lh": {
+      "code": "KOR_K",
+      "language": "Korean",
+      "text": "{12E0B722-A936-11d1-B17B-0020AFED142E}",
+      "email": "{12E0B723-A936-11d1-B17B-0020AFED142E}"
+    },
+    "voices": {
+      "shin-ah": {
+        "name": "Shin-Ah",
+        "mode": "12e0b720-a936-11d1-b17b-0020afed142e",
+        "speed": [67, 100, 200],
+        "pitch": [160, 200, 250],
+        "gender": "Female"
+      },
+      "jun-ho": {
+        "name": "Jun-Ho",
+        "mode": "12e0b721-a936-11d1-b17b-0020afed142e",
+        "speed": [67, 100, 200],
+        "pitch": [80, 105, 130],
+        "gender": "Male"
+      }
+    }
+  }
+}
