@@ -1,3 +1,4 @@
+import sys
 from unittest.mock import Mock
 
 import pytest
@@ -34,6 +35,8 @@ def test_no_wine_cleanup_for_ui_only(isolated_server, tmp_path):
 
 
 def test_hidden_tree_selection_without_deferred_tk_event(monkeypatch):
+    # This unit test exercises the handler in a headless Python environment.
+    monkeypatch.setitem(sys.modules, "tkinter", None)
     from scripts.desktop_entry import select_voice
 
     window = Mock()

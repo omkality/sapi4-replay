@@ -4,14 +4,10 @@ import argparse
 import io
 import os
 import sys
-import tkinter as tk
 import wave
 from pathlib import Path
 
 import certifi
-
-# PyInstaller does not automatically ship a system CA bundle.
-os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 
 
 def select_voice(window, key, example):
@@ -27,6 +23,8 @@ def select_voice(window, key, example):
 
 
 def check(output: Path, source: Path | None, ui_only: bool):
+    import tkinter as tk
+
     from app import VOICES, fetch, synthesize
     from app.desktop.runtime import install_wine
     from app.desktop.window import App
@@ -70,6 +68,8 @@ def check(output: Path, source: Path | None, ui_only: bool):
 
 
 def main():
+    # PyInstaller does not automatically ship a system CA bundle.
+    os.environ.setdefault("SSL_CERT_FILE", certifi.where())
     if "--smoke-test" in sys.argv:
         import traceback
 
