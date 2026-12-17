@@ -7,8 +7,8 @@ from .packages import folder
 def settings(pack: Pack) -> dict[str, dict[str, str]]:
     if pack.library == "msttssyn.dll":
         return {r"Software\Microsoft\MSTTS": {"InstallDir": str(folder(pack))}}
-    if pack.library == "tv_enua.dll":
-        return {}
+    if not pack.lh:
+        return pack.registry
     return _tts3000(pack)
 
 

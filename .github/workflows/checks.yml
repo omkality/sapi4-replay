@@ -24,3 +24,11 @@ jobs:
       - run: uv run --frozen ruff format --check .
       - run: uv run --frozen pytest -q -m "not integration"
       - run: uv run --frozen python -m sapi4_replay voices
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker compose config --quiet
+      - run: docker compose build prepare
+      - run: docker compose run --rm --no-deps prepare python -m sapi4_replay voices

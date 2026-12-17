@@ -11,14 +11,16 @@ from .packages import fetch, present
 
 
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(prog="python -m sapi4_replay", description="Старые голоса SAPI 4 для Windows")
+    root = argparse.ArgumentParser(
+        prog="python -m sapi4_replay", description="Старые голоса SAPI 4 для Docker и Windows"
+    )
     commands = root.add_subparsers(dest="cmd")
     commands.add_parser("gui", help="открыть окно программы")
     voices = commands.add_parser("voices", help="показать каталог")
     voices.add_argument("--local", action="store_true", help="только загруженные пакеты")
     setup = commands.add_parser("fetch", help="подготовить пакеты")
     setup.add_argument("target", help="ID голоса, имя пакета или all")
-    setup.add_argument("--from", type=Path, dest="source", metavar="DIR", help="искать EXE только в этой папке")
+    setup.add_argument("--from", type=Path, dest="source", metavar="DIR", help="искать EXE и ZIP только в этой папке")
     commands.add_parser("check", help="собрать x86 и сверить режимы загруженных движков с каталогом")
     render = commands.add_parser("say", help="озвучить текст, по умолчанию голосом Boris")
     text = render.add_mutually_exclusive_group()
@@ -33,6 +35,8 @@ def parser() -> argparse.ArgumentParser:
 
 def run(args: argparse.Namespace) -> None:
     if args.cmd in (None, "gui"):
+        if sys.platform != "win32":
+            raise ReplayError("В Docker открой веб-интерфейс в браузере.")
         from .gui import main
 
         main()
@@ -45,7 +49,7 @@ def run(args: argparse.Namespace) -> None:
         fetch(args.target, source=args.source, progress=lambda key: print(key, flush=True))
         print("Готово.")
     elif args.cmd == "check":
-        print(f"x86   {build_host().name}")
+        print(f"x86   {build_host().name if sys.platform == 'win32' else 'Wine'}")
         count = 0
         for pack in PACKS.values():
             if pack.voices and present(pack):
@@ -56,6 +60,8 @@ def run(args: argparse.Namespace) -> None:
                 count += len(actual)
         print(f"Проверено режимов SAPI 4 по GUID  {count}/{len(VOICES)}")
     elif args.cmd == "say":
+        if not args.output and sys.platform != "win32":
+            raise ReplayError("В Docker укажи путь для WAV через -o или открой веб-интерфейс.")
         if args.output and args.output.suffix.lower() != ".wav":
             raise ReplayError("Для вывода укажи имя файла с расширением .wav.")
         text = args.text

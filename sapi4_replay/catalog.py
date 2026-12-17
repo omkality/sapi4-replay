@@ -1,7 +1,8 @@
 """Manifest of the original installers and SAPI 4 mode IDs."""
 
 import json
-from dataclasses import dataclass, field
+import os
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import NamedTuple, NotRequired, TypedDict
 
@@ -22,6 +23,8 @@ class Mode(TypedDict):
     gender: NotRequired[str]
     speed: list[int]
     pitch: list[int]
+    locale: NotRequired[str]
+    example: NotRequired[str]
 
 
 @dataclass(frozen=True)
@@ -41,6 +44,11 @@ class Pack:
     class_id: str = ""
     lh: dict[str, str] = field(default_factory=dict)
     voices: dict[str, Mode] = field(default_factory=dict)
+    format: str = "cab"
+    languages: dict[str, list[str]] = field(default_factory=dict)
+    initializers: list[str] = field(default_factory=list)
+    profile: str = ""
+    registry: dict[str, dict[str, str]] = field(default_factory=dict)
 
     @property
     def hashes(self) -> dict[str, int]:
@@ -59,12 +67,21 @@ class Voice:
 
 def _load() -> dict[str, Pack]:
     data = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf-8"))
+    if os.environ.get("REPLAY_WINE") == "1":
+        data.update(json.loads(Path(__file__).with_name("extra.json").read_text(encoding="utf-8")))
     return {key: Pack(key, **item) for key, item in data.items()}
+
+
+def localized(pack: Pack, item: Mode) -> Pack:
+    if locale := item.get("locale"):
+        language, example = pack.languages[locale]
+        return replace(pack, locale=locale, language=language, example=item.get("example", example))
+    return pack
 
 
 PACKS = _load()
 VOICES = {
-    key: Voice(key, item["name"], item["mode"], pack, Limits(*item["speed"]), Limits(*item["pitch"]))
+    key: Voice(key, item["name"], item["mode"], localized(pack, item), Limits(*item["speed"]), Limits(*item["pitch"]))
     for pack in PACKS.values()
     for key, item in pack.voices.items()
 }

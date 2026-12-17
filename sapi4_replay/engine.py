@@ -73,6 +73,10 @@ def _invoke(pack: Pack, **params) -> bytes:
     speech = PACKS["spchapi"]
     verify(speech)
     verify(pack)
+    if os.environ.get("REPLAY_WINE") == "1":
+        from .wine import invoke
+
+        return invoke(pack, speech, settings(pack), params)
     host = build_host()
     session = uuid.uuid4()
     request = {
@@ -108,7 +112,7 @@ def _invoke(pack: Pack, **params) -> bytes:
 def modes(pack: Pack) -> dict[str, str]:
     """Get actual GUIDs from ITTSEnum, independently of the manifest."""
     lines = _invoke(pack).decode("utf-8").splitlines()
-    return {row[0]: row[1] for row in (line.split("\t") for line in lines)}
+    return {row[0].lower(): row[1] for row in (line.split("\t") for line in lines) if len(row) >= 2}
 
 
 def chunks(text: str) -> list[str]:

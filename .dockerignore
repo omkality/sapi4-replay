@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!sapi4_replay/
+!sapi4_replay/*.py
+!sapi4_replay/*.json
+!sapi4_replay/native/
+!sapi4_replay/native/*.cpp
+!sapi4_replay/*.html
+!docker/
+!docker/*.sh

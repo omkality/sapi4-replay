@@ -14,8 +14,10 @@ from sapi4_replay.engines import settings
 def test_catalog_is_consistent():
     assert sum(len(p.voices) for p in PACKS.values()) == len({UUID(v.mode) for v in VOICES.values()}) == len(VOICES)
     for p in PACKS.values():
-        assert all(url.startswith("https://") and url.endswith(p.id + ".exe") for url in p.urls)
-        assert all(Path(path).name == path and path == path.lower() for path in p.files)
+        assert all(url.startswith("https://") and url.endswith((".exe", ".zip")) for url in p.urls)
+        assert all(
+            not Path(path).is_absolute() and ".." not in Path(path).parts and path == path.lower() for path in p.files
+        )
         assert all(len(bytes.fromhex(h)) == 32 for h in [*p.hashes, *p.files.values()])
         if p.voices:
             assert UUID(p.class_id)
@@ -28,7 +30,7 @@ def test_catalog_is_consistent():
                 assert info["Name"].lower() in p.files
     for v in VOICES.values():
         for limits in (v.speed, v.pitch):
-            assert 0 < limits.low <= limits.default <= limits.high
+            assert 0 <= limits.low <= limits.default <= limits.high
 
 
 def test_selection_and_dependencies():

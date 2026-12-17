@@ -1,7 +1,7 @@
 [project]
 name = "sapi4-replay"
-version = "0.1.0"
-description = "Original SAPI 4 voices for modern Windows, with a desktop player and WAV export"
+version = "0.2.0"
+description = "Original SAPI 4 speech engines for Docker and Windows with WAV export and a local HTTP API"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
@@ -20,7 +20,7 @@ build-backend = "setuptools.build_meta"
 packages = ["sapi4_replay"]
 
 [tool.setuptools.package-data]
-sapi4_replay = ["catalog.json", "native/*.cs"]
+sapi4_replay = ["catalog.json", "extra.json", "native/*.cs", "native/*.cpp", "studio.html"]
 
 [dependency-groups]
 dev = [

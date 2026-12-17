@@ -1,0 +1,63 @@
+name: sapi4-replay
+
+x-container: &container
+  image: sapi4-replay:0.2.0
+  platform: linux/386
+  user: "10001:10001"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  init: true
+  pids_limit: 180
+  mem_limit: 1400m
+  tmpfs:
+    - /tmp:rw,exec,nosuid,nodev,size=805306368,mode=1777
+
+services:
+  prepare:
+    <<: *container
+    network_mode: bridge
+    build: .
+    command: ["python", "-m", "sapi4_replay", "fetch", "all"]
+    volumes:
+      - voices:/data
+      - ./.local/downloads:/imports:ro
+  replay:
+    <<: *container
+    pull_policy: never
+    network_mode: none
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    volumes:
+      - voices:/data:ro
+      - ipc:/ipc
+    healthcheck:
+      test: ["CMD", "python", "-m", "sapi4_replay.gateway", "--check"]
+      interval: 5s
+      timeout: 4s
+      start_period: 60s
+      retries: 3
+
+  web:
+    <<: *container
+    pull_policy: never
+    network_mode: bridge
+    command: ["python", "-m", "sapi4_replay.gateway"]
+    depends_on:
+      replay:
+        condition: service_healthy
+    volumes:
+      - ipc:/ipc:ro
+    ports:
+      - "127.0.0.1:${REPLAY_PORT:-8764}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+
+volumes:
+  voices:
+  ipc:

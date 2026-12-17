@@ -1,4 +1,4 @@
-"""Original SAPI 4 voices for modern Windows."""
+"""Original SAPI 4 voices for Docker and modern Windows."""
 
 from .catalog import VOICES, ReplayError
 from .engine import synthesize

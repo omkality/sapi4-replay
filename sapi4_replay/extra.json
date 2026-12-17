@@ -1,0 +1,1171 @@
+{
+  "lhttsenu": {
+    "size": 3363040,
+    "sha256": "407572e399b767da41565deff3a801432ff746dea8a6c72e321f9f11a95da5c4",
+    "urls": [
+      "https://datajake.braillescreen.net/TTS/SAPI/L%26H/lhttsenu.exe"
+    ],
+    "files": {
+      "enuct260.dll": "0a6818f738134bc4f95b7e148d72d8f5b693f4a97824abfe1eece999cf5c4185",
+      "enueml60.dll": "1ee5c36f6f67f35bf2f56bbbaa149ad5d2cb72c9552564b078fd47ff62c479dc",
+      "enug2p60.dll": "6fa36834f1ca64688a0b3e8c206fae62dbea1817539431d53d54dc8d65765477",
+      "enutv160.dll": "dfa709c38578b9dc3b82ecf77f72879d1bf92a34711e46002668ab3d7d6b2455",
+      "enutxt60.dll": "71cb227a9331c8826cd67aee37b2c953c9c2a920496aa16ed80b6ba9b7f48396",
+      "enuvf160.dll": "d6f43ebfd6e945a72afc2e9c8460f1b8ad62e2544cbc316a396d8b23a268d0a8",
+      "enuvm160.dll": "ce7809b43ebcacb6798384fb3d3e909cc6d9fbf40e331ab8d6001c51242a70c7",
+      "lhsapi40.dll": "8aed72c011e4442a6f07ef8f35a9c6ac633b6d7a80221c38c94102e60b91f002",
+      "ttsdct60.dll": "a2fc2fa693995226012b90bec4c94eb193a92a5a48a3f433fc06e3212110e052",
+      "ttsmgr60.dll": "813ec5e99ed0e837e8c14f01529bf914c75debd96835e71d6109d09290d54956",
+      "license.txt": "46962b62f7360ad1be4e9550ca9015ff4658e04036a7f55c14880fcd562676f1"
+    },
+    "engine": "L&H V6.03",
+    "locale": "en-US",
+    "language": "Английский · США",
+    "example": "Good morning! This is a test of the speech synthesizer.",
+    "library": "lhsapi40.dll",
+    "class_id": "5fb67320-bf4b-11d1-af19-444553540000",
+    "format": "cab",
+    "voices": {
+      "lh-alex": {
+        "name": "Alex",
+        "mode": "83754527-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [50, 203, 360]
+      },
+      "lh-biff": {
+        "name": "Biff",
+        "mode": "83754524-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [50, 129, 345]
+      },
+      "lh-deep-douglas": {
+        "name": "Deep Douglas",
+        "mode": "83754523-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [60, 80, 110]
+      },
+      "lh-eager-eddie": {
+        "name": "Eager Eddie",
+        "mode": "83754522-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [60, 80, 110]
+      },
+      "lh-grandpa-amos": {
+        "name": "Grandpa Amos",
+        "mode": "83754525-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [60, 80, 110]
+      },
+      "lh-julia": {
+        "name": "Julia",
+        "mode": "83754529-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [50, 152, 350]
+      },
+      "lh-melvin": {
+        "name": "Melvin",
+        "mode": "83754526-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [50, 117, 343]
+      },
+      "lh-michael": {
+        "name": "Michael",
+        "mode": "534de781-a7c7-11d1-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [60, 80, 110]
+      },
+      "lh-michelle": {
+        "name": "Michelle",
+        "mode": "534de780-a7c7-11d1-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [115, 150, 190]
+      },
+      "lh-peter": {
+        "name": "Peter",
+        "mode": "83754520-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [50, 85, 337]
+      },
+      "lh-sidney": {
+        "name": "Sidney",
+        "mode": "83754521-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [50, 50, 330]
+      },
+      "lh-wanda": {
+        "name": "Wanda",
+        "mode": "83754528-2d50-11d2-b17b-0020afed142e",
+        "speed": [120, 180, 340],
+        "pitch": [50, 208, 361]
+      }
+    },
+    "registry": {
+      "CLSID\\{534DE780-A7C7-11d1-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enuvf160.dll",
+        "Version": "V6.00",
+        "Voice Type": "Female"
+      },
+      "CLSID\\{534DE781-A7C7-11d1-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enuvm160.dll",
+        "Version": "V6.00",
+        "Voice Type": "Male"
+      },
+      "CLSID\\{534DE782-A7C7-11d1-B17B-0020AFED142E}\\MiscInfo": {
+        "Command": "Text",
+        "Description": "Normal Text Processing",
+        "Manufacturer": "Lernout & Hauspie",
+        "Name": "{folder}\\enutxt60.dll",
+        "Version": "V6.00"
+      },
+      "CLSID\\{534DE783-A7C7-11d1-B17B-0020AFED142E}\\MiscInfo": {
+        "Command": "EMail",
+        "Description": "E-Mail Pre-Processing",
+        "Manufacturer": "Lernout & Hauspie",
+        "Name": "{folder}\\enueml60.dll",
+        "Version": "V6.00"
+      },
+      "CLSID\\{5FB67320-BF4B-11d1-AF19-444553540000}\\InprocServer32": {
+        "ThreadingModel": "Apartment"
+      },
+      "CLSID\\{83754520-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "1",
+        "Voice Type": "Male"
+      },
+      "CLSID\\{83754521-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "2",
+        "Voice Type": "Male"
+      },
+      "CLSID\\{83754522-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "3",
+        "Voice Type": "Male"
+      },
+      "CLSID\\{83754523-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "4",
+        "Voice Type": "Male"
+      },
+      "CLSID\\{83754524-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "5",
+        "Voice Type": "Male"
+      },
+      "CLSID\\{83754525-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Elderly",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "6",
+        "Voice Type": "Male"
+      },
+      "CLSID\\{83754526-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "7",
+        "Voice Type": "Male"
+      },
+      "CLSID\\{83754527-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "8",
+        "Voice Type": "Male"
+      },
+      "CLSID\\{83754528-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "9",
+        "Voice Type": "Female"
+      },
+      "CLSID\\{83754529-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
+        "Age": "Adult",
+        "Data File": "None",
+        "Name": "{folder}\\enutv160.dll",
+        "Version": "V6.00",
+        "Voice ID": "10",
+        "Voice Type": "Female"
+      },
+      "CLSID\\{952AEA80-26CB-11d2-AF19-444553540000}\\InprocServer32": {
+        "": "{folder}\\lhsapi40.dll",
+        "ThreadingModel": "Apartment"
+      },
+      "SOFTWARE\\L&H\\G2P\\ENG_USA\\V3.00": {
+        "Current Version": "3.0",
+        "Language": "American English",
+        "Name": "{folder}\\enug2p60.dll",
+        "Original Language": "American English",
+        "TTS Version": "V6.00"
+      },
+      "SOFTWARE\\L&H\\TTS\\V6.0\\Core": {
+        "TTS Manager": "{folder}\\ttsmgr60.dll",
+        "UDCT Version": "6.00",
+        "User Dictionary Engine": "{folder}\\ttsdct60.dll"
+      },
+      "SOFTWARE\\L&H\\TTS\\V6.0\\Engines": {
+        "American English": "{folder}\\enuct260.dll"
+      },
+      "SOFTWARE\\L&H\\TTS\\V6.0\\TPP\\ENG_USA": {
+        "CTX_EMAIL": "{534DE783-A7C7-11d1-B17B-0020AFED142E}",
+        "CTX_TEXT": "{534DE782-A7C7-11d1-B17B-0020AFED142E}",
+        "Language": "American English"
+      },
+      "SOFTWARE\\L&H\\TTS\\V6.0\\Voice\\ENG_USA": {
+        "Alex": "{83754527-2D50-11d2-B17B-0020AFED142E}",
+        "Biff": "{83754524-2D50-11d2-B17B-0020AFED142E}",
+        "Deep Douglas": "{83754523-2D50-11d2-B17B-0020AFED142E}",
+        "Eager Eddie": "{83754522-2D50-11d2-B17B-0020AFED142E}",
+        "Grandpa Amos": "{83754525-2D50-11d2-B17B-0020AFED142E}",
+        "Julia": "{83754529-2D50-11d2-B17B-0020AFED142E}",
+        "Language": "American English",
+        "Melvin": "{83754526-2D50-11d2-B17B-0020AFED142E}",
+        "Michael": "{534DE781-A7C7-11d1-B17B-0020AFED142E}",
+        "Michelle": "{534DE780-A7C7-11d1-B17B-0020AFED142E}",
+        "Peter": "{83754520-2D50-11d2-B17B-0020AFED142E}",
+        "Sidney": "{83754521-2D50-11d2-B17B-0020AFED142E}",
+        "Wanda": "{83754528-2D50-11d2-B17B-0020AFED142E}"
+      },
+      "SOFTWARE\\Voice\\TextToSpeech\\Engine": {
+        "L&H Speech Connection V4": "{952AEA80-26CB-11d2-AF19-444553540000}",
+        "L&H TTS3000": "{5FB67320-BF4B-11d1-AF19-444553540000}"
+      }
+    }
+  },
+  "viavoice66": {
+    "size": 37419512,
+    "sha256": "a36446aaa5747fd7f5890c2f62b5833e410b7f1d9bfba0f5eae3fe32740b8d16",
+    "urls": [
+      "https://datajake.braillescreen.net/TTS/EloquenceAndViaVoice/SAPI4/IBM-ViaVoice_TTS-SAPI4.zip"
+    ],
+    "files": {
+      "deu.uil": "65274402323b85883c948b06416cefefc7b14b1ca1373dba4683cc801fb87336",
+      "deu50.syn": "74aa801f2236267d9cc057d64cef32406dc90dbd43fdc20b3e00c1f4f767e06a",
+      "deumfilt.dll": "948e9de9cdab89a82fd31040038b41032696426a4d8cd32323b2f610c4cf0489",
+      "eng.uil": "7f2b1c9b6388a0c4ed0c395edd71fe6de6e133983faa183ae03b47ab93549886",
+      "eng50.syn": "888d041491527724ae33b2dd97fdae4847f12db441e5d293891860660349cc37",
+      "enu.uil": "a95b7ae67c443ec151b7b7c57f520d1af3b75ae12bb87354f40ffd95ddafba4c",
+      "enu50.syn": "200a3a2852de3cd366bcdf55ebb9793e786b7f01ff31127811b73f17ae686a4a",
+      "enumfilt.dll": "214920db4668b8b121a5dbce194cf65a9f33799cf027f711dfd190af2f28610c",
+      "esm.uil": "68f43a732431f63883e1124f139138a6df09b50d63c425f3a275e8e9a766aad3",
+      "esm50.syn": "373d9e5d9bc924d16b062f0212be92b87c45f3dea8361d47e747735fa4027996",
+      "esp.uil": "ead59cff1f599b962cd3888abbf7e6e3de0edaf60d18c4d5cbb33f7424bc4b7f",
+      "esp50.syn": "ec51f6fc94e3d356437a432ab04811a4a09cf6a57d51227b64c7d24dae3dd5c6",
+      "fin.uil": "9ee4c3b9f10c6640f3cc26a75c57ab13c45f39b2dd9c7c62dcc4afbc2e5e065a",
+      "fin50.syn": "50e62c44bfa50cfc7fd7fad470cf88a3219097297eb29bd3ab7ad7b0de63040b",
+      "fra.uil": "cb0be14e9bf1ab53e28fc594eeaff143b6bf03474eb1f9ebb01e27eea0b05c7b",
+      "fra50.syn": "d03c66635cb295cb26b1931742976bc53d4e1dfe58333c4599ce2bb1d5acd1ef",
+      "framfilt.dll": "8d79d21c859c1d69f88280447d6390ab1ee96b2a43789b676e6a3526c46a0278",
+      "frc.uil": "608141809f2c0aae4fbca0bd89882093144253b1324b3fa8e1c041a56d1f9e95",
+      "frc50.syn": "1f8268c19eb476fe9864cfb82c222b0ab9355ae0abf01c7b50375d0de8f9404f",
+      "ibmcmm.dll": "20e9c0d11e0c8bba7d526db95bbffc8dedf77bc87ae79d097ee10bd11f4c7817",
+      "ibmeci.dll": "e76a8fa7929656d9bd940ee183baf877f613d324d6cce9837516b9192183b95b",
+      "ibmeci50.dll": "e76a8fa7929656d9bd940ee183baf877f613d324d6cce9837516b9192183b95b",
+      "ibmecidesk.dll": "9b05b2ce636b09dd2243dc8840427bbf09a33ede2da59e62bebcfe83e2041c8b",
+      "ibmtts50.dll": "8e8cf3fba1aa31204467c9f828201e433e76e31ad098049b5aa318b5e5c54f8d",
+      "ita.uil": "22ca6cf049de00ad20584387f7d2b410fb3e7e03a496ac7ac7ffa61be63fe132",
+      "ita50.syn": "d699f59af5d847836d4ca2db721b4a5b6e7636ef1b5ecb4a8988b7edbc2b3326",
+      "ptb.uil": "cd87b29563e0c645a32d0c3d3e6358ba1507077faac42034de70982fb72923fb",
+      "ptb50.syn": "881b7960fd42188b9704cf74fac4bfae71e0873ee08fad0df84a62fc36cbdb64",
+      "readme.txt": "dff060ed138be74f1fa718742bbebbcf9fcfbfe70303f30304426dc04d7c810b",
+      "torrent.dll": "2312c23df8fc1ba650799a526e747a8f2b111a3826e78191dd7c277a853bc8fa",
+      "torrent31.dll": "f54b91bed1c267c8b48ddce1bf86effe5fcaf9f99636a400ea83e043aa0b8d31"
+    },
+    "engine": "IBM ViaVoice 6.6",
+    "locale": "en-US",
+    "language": "Английский · США",
+    "example": "Good morning! This is a test of the speech synthesizer.",
+    "library": "ibmtts50.dll",
+    "class_id": "9657e2e0-f99f-11d2-a420-00203521503f",
+    "format": "installshield",
+    "voices": {
+      "ibm-us-default": {
+        "name": "Default",
+        "mode": "c0b1b050-12cd-11d3-a42b-00203521503f",
+        "locale": "en-US",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-us-grandma": {
+        "name": "Grandma",
+        "mode": "bf5ead42-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-US",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-us-grandpa": {
+        "name": "Grandpa",
+        "mode": "bf5ead43-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-US",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-us-reed": {
+        "name": "Reed",
+        "mode": "bf5ead40-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-US",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-us-reed-tel": {
+        "name": "Reed-Tel",
+        "mode": "bf5ead45-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-US",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-us-sandy": {
+        "name": "Sandy",
+        "mode": "bf5ead44-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-US",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      },
+      "ibm-us-shelley": {
+        "name": "Shelley",
+        "mode": "bf5ead41-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-US",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-us-shelley-tel": {
+        "name": "Shelley-Tel",
+        "mode": "bf5ead46-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-US",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-gb-default": {
+        "name": "Default",
+        "mode": "5983e330-12d1-11d3-a42b-00203521503f",
+        "locale": "en-GB",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-gb-gramps": {
+        "name": "Gramps",
+        "mode": "bf5ead53-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-GB",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-gb-jane": {
+        "name": "Jane",
+        "mode": "bf5ead51-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-GB",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-gb-jane-tel": {
+        "name": "Jane-Tel",
+        "mode": "bf5ead56-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-GB",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-gb-justin": {
+        "name": "Justin",
+        "mode": "bf5ead50-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-GB",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-gb-justin-tel": {
+        "name": "Justin-Tel",
+        "mode": "bf5ead55-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-GB",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-gb-nanny": {
+        "name": "Nanny",
+        "mode": "bf5ead52-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-GB",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-gb-nicky": {
+        "name": "Nicky",
+        "mode": "bf5ead54-9f65-11cf-8fc8-0020af14f271",
+        "locale": "en-GB",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      },
+      "ibm-fi-antti": {
+        "name": "Antti",
+        "mode": "85264a11-804f-11d4-a43c-0004ac771518",
+        "locale": "fi-FI",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-fi-antti-tel": {
+        "name": "Antti-Tel",
+        "mode": "85264a16-804f-11d4-a43c-0004ac771518",
+        "locale": "fi-FI",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-fi-isoisa": {
+        "name": "Isoisä",
+        "mode": "85264a14-804f-11d4-a43c-0004ac771518",
+        "locale": "fi-FI",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-fi-isoaiti": {
+        "name": "Isoäiti",
+        "mode": "85264a13-804f-11d4-a43c-0004ac771518",
+        "locale": "fi-FI",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-fi-pekka": {
+        "name": "Pekka",
+        "mode": "85264a15-804f-11d4-a43c-0004ac771518",
+        "locale": "fi-FI",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      },
+      "ibm-fi-tarja": {
+        "name": "Tarja",
+        "mode": "85264a12-804f-11d4-a43c-0004ac771518",
+        "locale": "fi-FI",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-fi-tarja-tel": {
+        "name": "Tarja-Tel",
+        "mode": "85264a17-804f-11d4-a43c-0004ac771518",
+        "locale": "fi-FI",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-ca-daniel": {
+        "name": "Daniel",
+        "mode": "bf5ead77-a6f3-11d2-acb4-0060972d03e2",
+        "locale": "fr-CA",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-ca-daniel-tel": {
+        "name": "Daniel-Tel",
+        "mode": "bf5ead7c-a6f3-11d2-acb4-0060972d03e2",
+        "locale": "fr-CA",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-ca-default": {
+        "name": "Default",
+        "mode": "bc2b1461-caf8-11d4-8a18-002035295afe",
+        "locale": "fr-CA",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 134, 422]
+      },
+      "ibm-ca-denis": {
+        "name": "Denis",
+        "mode": "bf5ead7b-a6f3-11d2-acb4-0060972d03e2",
+        "locale": "fr-CA",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      },
+      "ibm-ca-grand-maman": {
+        "name": "Grand-maman",
+        "mode": "bf5ead79-a6f3-11d2-acb4-0060972d03e2",
+        "locale": "fr-CA",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-ca-grand-papa": {
+        "name": "Grand-papa",
+        "mode": "bf5ead7a-a6f3-11d2-acb4-0060972d03e2",
+        "locale": "fr-CA",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-ca-nicole": {
+        "name": "Nicole",
+        "mode": "bf5ead78-a6f3-11d2-acb4-0060972d03e2",
+        "locale": "fr-CA",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-ca-nicole-tel": {
+        "name": "Nicole-Tel",
+        "mode": "bf5ead7d-a6f3-11d2-acb4-0060972d03e2",
+        "locale": "fr-CA",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-fr-default": {
+        "name": "Default",
+        "mode": "a956d9a0-12d1-11d3-a42b-00203521503f",
+        "locale": "fr-FR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 134, 422]
+      },
+      "ibm-fr-grand-mere": {
+        "name": "Grand-mère",
+        "mode": "bf5ead72-9f65-11cf-8fc8-0020af14f271",
+        "locale": "fr-FR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-fr-grand-pere": {
+        "name": "Grand-père",
+        "mode": "bf5ead73-9f65-11cf-8fc8-0020af14f271",
+        "locale": "fr-FR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-fr-jacqueline": {
+        "name": "Jacqueline",
+        "mode": "bf5ead71-9f65-11cf-8fc8-0020af14f271",
+        "locale": "fr-FR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-fr-jacqueline-tel": {
+        "name": "Jacqueline-Tel",
+        "mode": "bf5ead76-9f65-11cf-8fc8-0020af14f271",
+        "locale": "fr-FR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-fr-jacques": {
+        "name": "Jacques",
+        "mode": "bf5ead70-9f65-11cf-8fc8-0020af14f271",
+        "locale": "fr-FR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-fr-jacques-tel": {
+        "name": "Jacques-Tel",
+        "mode": "bf5ead75-9f65-11cf-8fc8-0020af14f271",
+        "locale": "fr-FR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-fr-marius": {
+        "name": "Marius",
+        "mode": "bf5ead74-9f65-11cf-8fc8-0020af14f271",
+        "locale": "fr-FR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      },
+      "ibm-de-default": {
+        "name": "Default",
+        "mode": "dd8b6780-12d1-11d3-a42b-00203521503f",
+        "locale": "de-DE",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-de-gisela": {
+        "name": "Gisela",
+        "mode": "bf5ead81-9f65-11cf-8fc8-0020af14f271",
+        "locale": "de-DE",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-de-gisela-tel": {
+        "name": "Gisela-Tel",
+        "mode": "bf5ead86-9f65-11cf-8fc8-0020af14f271",
+        "locale": "de-DE",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-de-matti": {
+        "name": "Matti",
+        "mode": "bf5ead84-9f65-11cf-8fc8-0020af14f271",
+        "locale": "de-DE",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      },
+      "ibm-de-max": {
+        "name": "Max",
+        "mode": "bf5ead80-9f65-11cf-8fc8-0020af14f271",
+        "locale": "de-DE",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-de-max-tel": {
+        "name": "Max-Tel",
+        "mode": "bf5ead85-9f65-11cf-8fc8-0020af14f271",
+        "locale": "de-DE",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-de-oma": {
+        "name": "Oma",
+        "mode": "bf5ead82-9f65-11cf-8fc8-0020af14f271",
+        "locale": "de-DE",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-de-opa": {
+        "name": "Opa",
+        "mode": "bf5ead83-9f65-11cf-8fc8-0020af14f271",
+        "locale": "de-DE",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-it-chicco": {
+        "name": "Chicco",
+        "mode": "bf5ead94-9f65-11cf-8fc8-0020af14f271",
+        "locale": "it-IT",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      },
+      "ibm-it-default": {
+        "name": "Default",
+        "mode": "dd8b6781-12d1-11d3-a42b-00203521503f",
+        "locale": "it-IT",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-it-enrico": {
+        "name": "Enrico",
+        "mode": "bf5ead90-9f65-11cf-8fc8-0020af14f271",
+        "locale": "it-IT",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-it-enrico-tel": {
+        "name": "Enrico-Tel",
+        "mode": "bf5ead95-9f65-11cf-8fc8-0020af14f271",
+        "locale": "it-IT",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-it-lucia": {
+        "name": "Lucia",
+        "mode": "bf5ead91-9f65-11cf-8fc8-0020af14f271",
+        "locale": "it-IT",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-it-lucia-tel": {
+        "name": "Lucia-Tel",
+        "mode": "bf5ead96-9f65-11cf-8fc8-0020af14f271",
+        "locale": "it-IT",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-it-nonna": {
+        "name": "Nonna",
+        "mode": "bf5ead92-9f65-11cf-8fc8-0020af14f271",
+        "locale": "it-IT",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-it-nonno": {
+        "name": "Nonno",
+        "mode": "bf5ead93-9f65-11cf-8fc8-0020af14f271",
+        "locale": "it-IT",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-br-avo": {
+        "name": "Avó",
+        "mode": "bf5ead06-9f65-11cf-8fc8-0020af14f271",
+        "locale": "pt-BR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-br-avo-m": {
+        "name": "Avô",
+        "mode": "bf5eae07-9f65-11cf-8fc8-0020af14f271",
+        "locale": "pt-BR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-br-chico": {
+        "name": "Chico",
+        "mode": "bf5eae08-9f65-11cf-8fc8-0020af14f271",
+        "locale": "pt-BR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      },
+      "ibm-br-claudia": {
+        "name": "Cláudia",
+        "mode": "bf5ead05-9f65-11cf-8fc8-0020af14f271",
+        "locale": "pt-BR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-br-claudia-tel": {
+        "name": "Cláudia-Tel",
+        "mode": "bf5eae0a-9f65-11cf-8fc8-0020af14f271",
+        "locale": "pt-BR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-br-default": {
+        "name": "Default",
+        "mode": "be943611-2f0b-11d3-a44b-00203521503f",
+        "locale": "pt-BR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-br-joao": {
+        "name": "João",
+        "mode": "bf5ead04-9f65-11cf-8fc8-0020af14f271",
+        "locale": "pt-BR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-br-joao-tel": {
+        "name": "João-Tel",
+        "mode": "bf5eae09-9f65-11cf-8fc8-0020af14f271",
+        "locale": "pt-BR",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-es-abuela": {
+        "name": "Abuela",
+        "mode": "bf5ead69-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-ES",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-es-abuelo": {
+        "name": "Abuelo",
+        "mode": "bf5ead6a-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-ES",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-es-carlos": {
+        "name": "Carlos",
+        "mode": "bf5ead67-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-ES",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-es-carlos-tel": {
+        "name": "Carlos-Tel",
+        "mode": "bf5ead6c-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-ES",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-es-default": {
+        "name": "Default",
+        "mode": "dd8b6782-12d1-11d3-a42b-00203521503f",
+        "locale": "es-ES",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-es-pepe": {
+        "name": "Pepe",
+        "mode": "bf5ead6b-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-ES",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      },
+      "ibm-es-pilar": {
+        "name": "Pilar",
+        "mode": "bf5ead68-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-ES",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-es-pilar-tel": {
+        "name": "Pilar-Tel",
+        "mode": "bf5ead6d-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-ES",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-mx-abuelita": {
+        "name": "Abuelita",
+        "mode": "bf5ead62-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-MX",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 130, 422]
+      },
+      "ibm-mx-abuelito": {
+        "name": "Abuelito",
+        "mode": "bf5ead63-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-MX",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 105, 422]
+      },
+      "ibm-mx-default": {
+        "name": "Default",
+        "mode": "bc2b1460-caf8-11d4-8a18-002035295afe",
+        "locale": "es-MX",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-mx-jose": {
+        "name": "José",
+        "mode": "bf5ead60-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-MX",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-mx-jose-tel": {
+        "name": "José-Tel",
+        "mode": "bf5ead65-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-MX",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 118, 422]
+      },
+      "ibm-mx-marisol": {
+        "name": "Marisol",
+        "mode": "bf5ead61-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-MX",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-mx-marisol-tel": {
+        "name": "Marisol-Tel",
+        "mode": "bf5ead66-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-MX",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 203, 422]
+      },
+      "ibm-mx-panchito": {
+        "name": "Panchito",
+        "mode": "bf5ead64-9f65-11cf-8fc8-0020af14f271",
+        "locale": "es-MX",
+        "speed": [70, 176, 1297],
+        "pitch": [40, 320, 422]
+      }
+    },
+    "initializers": [
+      "ibmcmm.dll",
+      "ibmtts50.dll",
+      "torrent.dll",
+      "deu50.syn",
+      "eng50.syn",
+      "enu50.syn",
+      "esm50.syn",
+      "esp50.syn",
+      "fin50.syn",
+      "fra50.syn",
+      "frc50.syn",
+      "ita50.syn",
+      "ptb50.syn",
+      "deu.uil",
+      "eng.uil",
+      "enu.uil",
+      "esm.uil",
+      "esp.uil",
+      "fin.uil",
+      "fra.uil",
+      "frc.uil",
+      "ita.uil",
+      "ptb.uil"
+    ],
+    "languages": {
+      "en-US": [
+        "Английский · США",
+        "Good morning! This is a test of the speech synthesizer."
+      ],
+      "en-GB": [
+        "Английский · Британия",
+        "Good morning. Welcome to London."
+      ],
+      "fi-FI": [
+        "Финский",
+        "Hyvää päivää! Mitä sinulle kuuluu?"
+      ],
+      "fr-CA": [
+        "Французский · Канада",
+        "Bonjour, comment allez-vous ?"
+      ],
+      "fr-FR": [
+        "Французский",
+        "Bonjour, comment allez-vous ?"
+      ],
+      "de-DE": [
+        "Немецкий",
+        "Guten Tag, wie geht es Ihnen?"
+      ],
+      "it-IT": [
+        "Итальянский",
+        "Buongiorno, come stai?"
+      ],
+      "pt-BR": [
+        "Португальский · Бразилия",
+        "Olá, como você está?"
+      ],
+      "es-ES": [
+        "Испанский",
+        "Hola, buenos días. ¿Cómo estás?"
+      ],
+      "es-MX": [
+        "Испанский · Мексика",
+        "Hola, buenos días. ¿Cómo estás?"
+      ]
+    }
+  },
+  "captin": {
+    "size": 877964,
+    "sha256": "52dbe035b35d4a8e1eb45aea0a47b176ea89cfd0c19d468d2dfb440e1163fb4b",
+    "urls": [
+      "https://mifoteka.ru/tts/synths/captin.zip"
+    ],
+    "files": {
+      "captain.dll": "187a1060e359462b933b64bdd45983aa3c5c97ed434a9618b5b34aaf713494ee",
+      "dsp.dll": "84560281171f12f436d0f42f92da77c5429efd8461a64ec09780df72dff23da6",
+      "license.txt": "2c4409a9a74f1ef14c87f91615c2de0dce8cd78c032cc7b53b4844d98b81fa80",
+      "readme.txt": "15fb6784203609f6b4404e32ddc61eec240df9bd5012f6299211cdf19b3c1cac",
+      "data/langs.conf": "20546d74a19dcd86900c64a66279c394008569f3649f0f687be19da19121e929",
+      "data/ru.conf": "c832efdd603d981b97e598393879ea0746da7946af6bb11aa0559bc33bf5fa28",
+      "data/ru_lat.conf": "7c4509c4f5b93f135c6fc81eb6c7fc505fbf56a25d951d4c246b779cda3222f8",
+      "data/ua.conf": "2651c092b5fb84fa1ba6d094909d09e5f6684f5a8349065f4a6d2bbf9b23fd3e",
+      "data/ua_lat.conf": "a7191749b0c80814afaf3cab2ac6fe1b79fe31a9b42f737541d1debc965ab3df",
+      "profile/captain.ini": "ef731dd531b76426b367e31cfc4026411103edd512caf7c1f1be907c4637a505",
+      "profile/data/langs.conf": "20546d74a19dcd86900c64a66279c394008569f3649f0f687be19da19121e929",
+      "profile/data/ru.conf": "c832efdd603d981b97e598393879ea0746da7946af6bb11aa0559bc33bf5fa28",
+      "profile/data/ru_lat.conf": "7c4509c4f5b93f135c6fc81eb6c7fc505fbf56a25d951d4c246b779cda3222f8",
+      "profile/data/ua.conf": "2651c092b5fb84fa1ba6d094909d09e5f6684f5a8349065f4a6d2bbf9b23fd3e",
+      "profile/data/ua_lat.conf": "a7191749b0c80814afaf3cab2ac6fe1b79fe31a9b42f737541d1debc965ab3df",
+      "espeak-data/de_dict": "c060263ccbbbcd92520bc763c4742b5525c4ccee757cf4f1fb868ae040e75285",
+      "espeak-data/en_dict": "52dff15ace3db24be4f9af326a87504877dc8fcd3938a838da08341deb1bb430",
+      "espeak-data/fr_dict": "2923cab7bdbbd04087a870e8ee522dcb2b2972504d6e39106449859a81488e2e",
+      "espeak-data/phondata": "5e3d892afa3a29a9e034559258d379122b7b2021aa57e794a24d9a838e577c74",
+      "espeak-data/phonindex": "e5173c88e8352a17aa16255b4259774f98c1d66806948e7377c1b34ffe795d13",
+      "espeak-data/phontab": "7db8e3f74c0d6a458e3e619f6de1d6a527ba430635c0bedad7904234b823eab6",
+      "espeak-data/voices/!v/andy": "2f263beb62f2d5da7b8facb2f161b43d50c795ae63a40d7f4085cd55963e784c",
+      "espeak-data/voices/!v/annie": "40f0f829c5c6e7abf4a02a21f128a572756d6f6693014c26d09a5c29ede5ec33",
+      "espeak-data/voices/!v/anxiousandy": "4e2c7168235ef8acbb737d246651795dbc45c317f1e0f892a2cdd0f4ce5a31f1",
+      "espeak-data/voices/!v/aunty": "dcfa0f5798f398ec3efb6f4e3a0ada0c170f4daf1de845d7d51d9779cce4ece2",
+      "espeak-data/voices/!v/boris": "f23d0a6ee2eeb7e3340506d61d422b691fb04f4e98977ea15c1e0ee5715846d5",
+      "espeak-data/voices/!v/croak": "2906a2c6f7b7687db2f1c862164a9b80435d5afc3ba16d74619728bf8c3a8ca7",
+      "espeak-data/voices/!v/denis": "a09fe9f7a4e478d2ba1e139c2995633e2b99de9abdaaa82307954599b0e3d6fd",
+      "espeak-data/voices/!v/f1": "a6ff9bb06498df2429710331702601e7dec11bad5178231166a7fbfc50adb3e5",
+      "espeak-data/voices/!v/f2": "ef3768c77fe9223a56764837e219459f04bd99b2d175929516afd80067ae5e12",
+      "espeak-data/voices/!v/f3": "d0342ee8ceebe3047831774634d234e90281ec73ce2aed8dd0bdd915ccf500fc",
+      "espeak-data/voices/!v/f4": "ff9e2907a818920e3b976232c90eabaf270fff0de0b8a479af9a3633e9b7921f",
+      "espeak-data/voices/!v/fast": "64205d53777d0b8f3fae062461ef8b19bc5bd754149726d019bac3d94c99f807",
+      "espeak-data/voices/!v/jacky": "c57dac0fc1bca4e826599fe9175ca65e5a48c4b5c470f8541ab00f272480621d",
+      "espeak-data/voices/!v/john": "eb86f62b877ca9793b04e82d220490a01e8108293baf49f6cbb5ebbc3403a078",
+      "espeak-data/voices/!v/kaukovalta": "b9f6016145835c3999bcd5872b8a53442729bd903591781ea3340746b3b4956b",
+      "espeak-data/voices/!v/linda": "e636bc6e05e6be0c7ea99beb77a78858c53cf012c5ebf2ac42fc5bddba40ff85",
+      "espeak-data/voices/!v/m1": "d4ea7ea2205865014f76a4cb229ec1b4b14c9a2165230ec8b8a1b7fe84d167d7",
+      "espeak-data/voices/!v/m2": "6eb925eb6691621a6de66c87596c6ed879c80a04215a9a8437dffc28fcfa14dd",
+      "espeak-data/voices/!v/m3": "31d69380dfb1806f0ac3b44961abcaa13110dabee4eae3da8ef3370dd0f8fb0b",
+      "espeak-data/voices/!v/m4": "6bef82cea3538da1246b7a2c203206e90155cbb4af86faa8ef03366c3119ceee",
+      "espeak-data/voices/!v/m5": "08590ef7ce37630a6875d9cbe200dc473a9054b4184287808a4fd1c8e27dd02a",
+      "espeak-data/voices/!v/m6": "fc0e01af458a96d43f55878010d3abcbbda85e846922b25361a78d27c3a9ca00",
+      "espeak-data/voices/!v/mario": "a94ac65d132030df496e8aa364d5cde5f2eafa4b6b3ae361a2901d512c6029d8",
+      "espeak-data/voices/!v/max": "c88f70a60a19e76a6774dfbd7664be639b9aa8aa587c680834c305ffa434aaaf",
+      "espeak-data/voices/!v/michael": "ca875d58cc899b4ff40bf48151dc253830718a42310881674aa14eee862e6aff",
+      "espeak-data/voices/!v/michel": "c0068ad9cb792dfb78aedbdff9c3cec68e5083736bae0c33bf19088186101087",
+      "espeak-data/voices/!v/mr serious": "eec2532ca1da6f7749ac124f0e0f5598130809407793e6b17a17237ed84dceb9",
+      "espeak-data/voices/!v/norbert": "0d568618f56f794831e74acdae6e3b8e97974688f3e5ad4d5ef5696c701dc314",
+      "espeak-data/voices/!v/rob": "fbfffcdb0afb2e3b70f886c02282feae22509d77fe6e7103daf907f7a356595d",
+      "espeak-data/voices/!v/robert": "72604f85afe5bb52a5ce7e3427b196e1e3e426a14a64e2d93b6617e248a46417",
+      "espeak-data/voices/!v/storm": "e817c7d1ce10de527ebc19c0835f580cb584c3ae7d36d30a4f414482602e7b89",
+      "espeak-data/voices/!v/travis": "9811f353c0ab1c7062c40afaaeb67a5bcab73100e5e1f782d9fdc6e4c81293fd",
+      "espeak-data/voices/!v/tweaky": "bdaca435b4343d38ee08d90d6fb3b9b0ec8b7eb2adade71b8a07cfd6c11730ad",
+      "espeak-data/voices/!v/whisper": "1e3534c843768898cea47a3f83b2fd91720c0775b438ea5c0134676940a66e96",
+      "espeak-data/voices/!v/zac": "edaf508b2cfbfd6088a163dcc78d5f6a26850a7d39a5a0e5128b09526f56b6db",
+      "espeak-data/voices/de": "ec4f261cee54c1eaa57383750bb2c233176d2124bcf837379404b276017a9214",
+      "espeak-data/voices/en/en": "792682ab32bfff1f1b00eab45b093434373982bd1aeb2e9fd29c0c25b5dce538",
+      "espeak-data/voices/en/en-n": "4bee4ec13ab70f064ea6401610c470a05b6e6e950ef93dcbdd28909089ed3593",
+      "espeak-data/voices/en/en-rp": "ce90504515195989f91664eb8c0c7c1ebf833c6fbfbd66cb8a73fce36386abc7",
+      "espeak-data/voices/en/en-sc": "aef2811cfd60dc049c2348ac707f0d57752f31789e21cd01fb73b53b33e67650",
+      "espeak-data/voices/en/en-us": "ff9edc604ac702d2062191667ef3281dd136d43f6b23102537dda07f1c86334b",
+      "espeak-data/voices/en/en-wi": "a479b77918edc69b69f9486faee063e423ae672018cd02fb1c085c2424592db8",
+      "espeak-data/voices/en/en-wm": "6a3c5530c43480b12ed533046db5e785a202ac52be84b99b1b69b4f6a0e49c55",
+      "espeak-data/voices/fr": "8a58c73db7e97a8de38bf14ecd4b2eca6136f3c0aa46f6940b5a293e1c78d4f1",
+      "espeak-license.txt": "2b1f6b4747b3b695c7e4f5e54cf7914324d5fe6d3e1da51ba985e7b7e2ab9543",
+      "espeak.dll": "ebd6546966c6b145f22dc7719bfe6ea169e260a004d58d5b46a1272ca8ec9812"
+    },
+    "engine": "Капитан",
+    "locale": "ru-RU",
+    "language": "Русский",
+    "example": "Добрый день! Это проверка синтеза речи.",
+    "library": "captain.dll",
+    "class_id": "c52b11f3-f10c-4500-9a86-cb988fe415aa",
+    "format": "inno",
+    "voices": {
+      "captain": {
+        "name": "Русский",
+        "mode": "01dc8471-3dd5-4912-b07d-4f505f29b7d9",
+        "locale": "ru-RU",
+        "example": "Добрый день! Это проверка синтеза речи.",
+        "speed": [100, 100, 100],
+        "pitch": [0, 0, 0]
+      },
+      "captain-ru-en": {
+        "name": "Русский + English",
+        "mode": "7d2780a3-dfba-4174-b3ea-af579e074309",
+        "locale": "ru-RU",
+        "example": "Добрый день! Good morning, how are you?",
+        "speed": [100, 100, 100],
+        "pitch": [0, 0, 0]
+      },
+      "captain-ru-de": {
+        "name": "Русский + Deutsch",
+        "mode": "45d631ba-7f01-4cdf-b6b6-f1eed5aba299",
+        "locale": "ru-RU",
+        "example": "Добрый день! Guten Tag, wie geht es Ihnen?",
+        "speed": [100, 100, 100],
+        "pitch": [0, 0, 0]
+      },
+      "captain-ru-fr": {
+        "name": "Русский + Français",
+        "mode": "59d48268-ba8c-4a24-bd30-de9a2dc3b50a",
+        "locale": "ru-RU",
+        "example": "Добрый день! Bonjour, comment allez-vous ?",
+        "speed": [100, 100, 100],
+        "pitch": [0, 0, 0]
+      },
+      "captain-ua": {
+        "name": "Украинский",
+        "mode": "7678d38f-2693-4ab1-b98c-84d743fd6e38",
+        "locale": "uk-UA",
+        "example": "Добрий день. Як у вас справи?",
+        "speed": [100, 100, 100],
+        "pitch": [0, 0, 0]
+      },
+      "captain-ua-en": {
+        "name": "Украинский + English",
+        "mode": "1b5cd1c3-13c1-475f-aa83-acdd99cb5b0c",
+        "locale": "uk-UA",
+        "example": "Добрий день! Good morning, how are you?",
+        "speed": [100, 100, 100],
+        "pitch": [0, 0, 0]
+      },
+      "captain-ua-de": {
+        "name": "Украинский + Deutsch",
+        "mode": "ca810277-7162-42f9-bf2e-c38b52411328",
+        "locale": "uk-UA",
+        "example": "Добрий день! Guten Tag, wie geht es Ihnen?",
+        "speed": [100, 100, 100],
+        "pitch": [0, 0, 0]
+      },
+      "captain-ua-fr": {
+        "name": "Украинский + Français",
+        "mode": "a2ac4b7f-d75e-4b97-a169-7963aeaac44d",
+        "locale": "uk-UA",
+        "example": "Добрий день! Bonjour, comment allez-vous ?",
+        "speed": [100, 100, 100],
+        "pitch": [0, 0, 0]
+      }
+    },
+    "initializers": [
+      "captain.dll"
+    ],
+    "profile": "CaptainTTS",
+    "languages": {
+      "ru-RU": [
+        "Русский",
+        "Добрый день! Это проверка синтеза речи."
+      ],
+      "uk-UA": [
+        "Украинский",
+        "Добрий день. Як у вас справи?"
+      ]
+    }
+  },
+  "chatterbox": {
+    "size": 1410693,
+    "sha256": "12f0d000c361678ab21e58ff55b9b5085307fbf6ec00cc3a61580fa4d40b1e43",
+    "urls": [
+      "https://mifoteka.ru/tts/synths/chatterbox.zip"
+    ],
+    "files": {
+      "adder32.dll": "6d601fc88f9e3cb137cdbdad15b9dafe8516c37da1e2fc73671eee38b1df7690",
+      "cb.dll": "4447a3a8d6655017c077f45a4bb88d86492d927fed60fe8374842fc00c5a31ff",
+      "dsp.dll": "84560281171f12f436d0f42f92da77c5429efd8461a64ec09780df72dff23da6",
+      "license.txt": "d9441124e17faf71e50d07b10e2178c7bcdedfb75ab2f44c27b0066190468fa5",
+      "logouta.txt": "344c7e3784800e9c5b3140534186ce10c8f7c051992b15525045e64f5b6e7f13",
+      "readme.txt": "6e59ef1c103f51cbec3a69a47ad5aa5e8bc06e5e0bb3521a493f8cca7a403eb0",
+      "spmdi.dll": "e7f911ae9bcfe84820619b33a02704918d21eafbfd75cc645a146c2a8deaa409",
+      "spmdict.dll": "a712e2f590f79639ea2ffc4d98b1a5a47169eca447631d3803ebf3c68c111ac4",
+      "spme.dll": "bf68bbeaf792036899d77d2c9afca4ba6172cb0f8a51f80e907be1c053313944",
+      "data/latin.ini": "37a08eef8d5ae67d3bc8237ebd380e9ffb2df207d7741b1d8e6c79efbce45c2c",
+      "dict/adjectiv.dic": "24b51539a885b91210a939247653ef9f485b1c5d22ccfeb5a42876ee35d3a60b",
+      "dict/adjectiv.ind": "91fd7029dbd04828303f129b4c2591bb91f5b9eff729a8339b038b06a73127f0",
+      "dict/adverb.dic": "2f25a79c287da6372c2eb43ec5173987fcaf36042710c91cf418fcfedc1dc441",
+      "dict/adverb.ind": "964b0bd6d2ab20015e32bb088d01ca6197a2be7149c6e30119b5a9d7ac04adb8",
+      "dict/noun.dic": "1641b2ca9ffa4bbcc6faf62af04b6774957a81cd5b0850b165ab34a091c7a5d6",
+      "dict/noun.ind": "2f1d64a2021b1c82da5df96333d33fc2e0fd686c4502fb6ed27c5afd382b4975",
+      "dict/numeral.dic": "29f0489f7ded4638ca5169cd50454e0a3c6020d77ca0ffddb160f01413428719",
+      "dict/numeral.ind": "57e777e18f3055eb0cd9381719c647559ce4fd7dc40729768cd75b459b8a57fa",
+      "dict/other.dic": "693bf109c417011dea16f127cbc3456187afc0cf539652802a853d018d6ad7c5",
+      "dict/other.ind": "3acc8d12f3199c81fce164c38669e4db63775c87de776e1274297dd9e32b35f4",
+      "dict/verb.dic": "3e482eebacf4bcef6fc70b3e16d949bd7c101e767ad9bda6caf5a5c220630d1e",
+      "dict/verb.ind": "f1d1dc2a37b4a66ac3f348ef7f5128aa34ee1f50d78889c0076f0b6068aa19a5",
+      "dict/yo.dic": "300eee6a4dca01ca2ba19c9b715e8509e906400ffca94d93a54764c5be2d236e",
+      "dict/yo.ind": "1c41166565d55cd989e3be7065289dd4a37f52d56a00a846dc67fd7bd200c7e1",
+      "rules/adjectiv.rul": "d8cf5fdbf14ccfa2556acf899891197416a11b9bb858c4ceda27bd5b711b9e5b",
+      "rules/noun.rul": "459a1889db5863bf31cc3fd3b7386e0bebf4af58470eb69a8503971b1197efc0",
+      "rules/numeral.rul": "cc3de0b330912f4ce069e6edffc665c4f4614f247bc455e3375ad115dc49823e",
+      "rules/u.rul": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rules/verb.rul": "893ce569fd0cc58bc685123984d3a77be9c92453ab94ba2a38aae0d70fb06dea",
+      "profile/cb.ini": "aed8f135b7fce1940c24c627a6ad6c40a001df1db65c89c71e8657b71e340d99",
+      "profile/en.txt": "5d37f14cb2e925cbb5b428a5dcf4b59e2f7d1831520912a20cf428df04fbfefb",
+      "profile/ru.txt": "f4bd0e1b6d40639c2ad32855734cbc78bbe4591c197b33802f5af4ed6189ab8c"
+    },
+    "engine": "Chatterbox",
+    "locale": "ru-RU",
+    "language": "Русский",
+    "example": "Добрый день! Это проверка синтеза речи.",
+    "library": "cb.dll",
+    "class_id": "ffd9f340-f5aa-4737-9863-bae05941bf41",
+    "format": "inno",
+    "voices": {
+      "dictor": {
+        "name": "Диктор",
+        "mode": "362180ed-51e0-46ea-8abc-0c70720fffe2",
+        "locale": "ru-RU",
+        "example": "Добрый день! Это проверка синтеза речи.",
+        "speed": [1, 180, 180],
+        "pitch": [0, 0, 180]
+      },
+      "john": {
+        "name": "John · Русский + English",
+        "mode": "f0810543-a8ca-4faf-956f-871a586f2c1d",
+        "locale": "ru-RU",
+        "example": "Добрый день! Good morning, how are you?",
+        "speed": [1, 180, 180],
+        "pitch": [0, 0, 180]
+      }
+    },
+    "initializers": [
+      "cb.dll"
+    ],
+    "profile": "Chatterbox",
+    "languages": {
+      "ru-RU": [
+        "Русский",
+        "Добрый день! Это проверка синтеза речи."
+      ],
+      "uk-UA": [
+        "Украинский",
+        "Добрий день. Як у вас справи?"
+      ]
+    }
+  }
+}

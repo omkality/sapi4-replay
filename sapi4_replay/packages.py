@@ -1,13 +1,15 @@
-"""Fetch pinned Microsoft cabinets. Never launch their installers."""
+"""Fetch pinned archives and extract data without launching the installers."""
 
 import hashlib
 import http.client
+import io
 import os
 import shutil
 import struct
 import subprocess
 import tempfile
 import urllib.request
+import zipfile
 from collections.abc import Callable
 from pathlib import Path
 
@@ -41,7 +43,9 @@ def verify(pack: Pack) -> None:
     base = folder(pack)
     if not present(pack):
         raise ReplayError(f"Нужен пакет {pack.id}. Выполни py -m sapi4_replay fetch {pack.id}")
-    extra = {p.name.lower() for p in base.iterdir()} - pack.files.keys()
+    extra = {
+        p.relative_to(base).as_posix().lower() for p in base.rglob("*") if p.is_file() or p.is_symlink()
+    } - pack.files.keys()
     if extra:
         raise ReplayError(f"Посторонние файлы в {base}. Перемести их из этой папки и повтори запуск.")
     for name, digest in pack.files.items():
@@ -65,7 +69,7 @@ def _download(pack: Pack) -> bytes:
     errors = []
     for url in pack.urls:
         try:
-            with urllib.request.urlopen(url, timeout=30) as response:
+            with urllib.request.urlopen(url, timeout=90) as response:
                 data = response.read(pack.size + 1)
             if len(data) == pack.size and hashlib.sha256(data).hexdigest() == pack.sha256:
                 return data
@@ -76,15 +80,18 @@ def _download(pack: Pack) -> bytes:
 
 
 def _read_original(pack: Pack, source: Path | None) -> bytes:
-    cache = HOME / "downloads" / f"{pack.id}.exe"
-    paths = [cache] if source is None else list(source.glob("*.exe"))
+    filename = pack.urls[0].rsplit("/", 1)[-1]
+    cache = HOME / "downloads" / filename
+    paths = [cache, Path("/imports") / filename] if source is None and os.name != "nt" else [cache]
+    if source is not None:
+        paths = list(source.glob("*.exe")) + list(source.glob("*.zip"))
     for path in paths:
         if path.is_file() and path.stat().st_size in pack.hashes.values():
             data = path.read_bytes()
             if hashlib.sha256(data).hexdigest() in pack.hashes:
                 return data
     if source is not None:
-        raise ReplayError(f"В {source} не найден исходный {pack.id}.exe с известной SHA-256.")
+        raise ReplayError(f"В {source} не найден исходный {filename} с известной SHA-256.")
     data = _download(pack)
     cache.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=cache.parent, delete=False) as tmp:
@@ -93,19 +100,69 @@ def _read_original(pack: Pack, source: Path | None) -> bytes:
     return data
 
 
-def _extract(pack: Pack, cab: bytes, temp: Path) -> None:
-    (temp / "voice.cab").write_bytes(cab)
+def _unpack_installshield(data: bytes, temp: Path, unpacked: Path, pack: Pack) -> None:
+    # Each language has its own InstallShield header and split data cabinets.
+    # Ignore all setup executables and only copy the pinned payload files.
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        for item in archive.infolist():
+            path = Path(item.filename.replace("\\", "/").lower())
+            if path.name not in {"data1.hdr", "data1.cab", "data2.cab"}:
+                continue
+            if path.is_absolute() or ".." in path.parts:
+                raise ReplayError("Некорректный путь в архиве.")
+            out = temp / "input" / path
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(archive.read(item))
+    for header in sorted((temp / "input").rglob("data1.hdr")):
+        dest = header.parent / "extracted"
+        subprocess.run(["unshield", "-d", dest, "x", header], capture_output=True, check=True, timeout=60)
+        for path in dest.rglob("*"):
+            key = path.name.lower()
+            if key in pack.files and path.is_file() and sha(path) == pack.files[key]:
+                shutil.copyfile(path, unpacked / key)
+
+
+def _unpack_inno(data: bytes, temp: Path, unpacked: Path, pack: Pack) -> None:
+    # These ZIPs have DOS-encoded filenames. Identify content by digest, never
+    # use a path from the archive as a destination for an engine file.
+    source = temp / "source"
+    source.mkdir()
+    installer = temp / "setup.exe"
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        for index, item in enumerate(archive.infolist()):
+            if item.is_dir():
+                continue
+            dest = installer if item.filename.lower().endswith(".exe") else source / str(index)
+            dest.write_bytes(archive.read(item))
+    subprocess.run(
+        ["innoextract", "--silent", "--output-dir", source, installer], capture_output=True, check=True, timeout=60
+    )
+    by_hash = {sha(path): path for path in source.rglob("*") if path.is_file() and not path.is_symlink()}
+    for name, digest in pack.files.items():
+        if digest in by_hash:
+            (unpacked / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(by_hash[digest], unpacked / name)
+
+
+def _extract(pack: Pack, data: bytes, temp: Path) -> None:
+    if pack.hashes.get(hashlib.sha256(data).hexdigest()) != len(data):
+        raise ReplayError(f"Не совпала SHA-256 архива {pack.id}.")
     unpacked = temp / "unpacked"
     unpacked.mkdir()
-    proc = subprocess.run(
-        [WINDOWS / "System32/expand.exe", "voice.cab", "-F:*", "unpacked"],
-        cwd=temp,
-        capture_output=True,
-        creationflags=HIDDEN,
-        timeout=45,
-    )
-    if proc.returncode:
-        raise ReplayError(f"Windows expand.exe не смог распаковать {pack.id} (код {proc.returncode}).")
+    if pack.format == "installshield":
+        _unpack_installshield(data, temp, unpacked, pack)
+    elif pack.format == "inno":
+        _unpack_inno(data, temp, unpacked, pack)
+    else:
+        (temp / "voice.cab").write_bytes(cabinet(data, pack))
+        command = (
+            [WINDOWS / "System32/expand.exe", "voice.cab", "-F:*", "unpacked"]
+            if os.name == "nt"
+            else ["cabextract", "-q", "-L", "-d", "unpacked", "voice.cab"]
+        )
+        proc = subprocess.run(command, cwd=temp, capture_output=True, creationflags=HIDDEN, timeout=45)
+        if proc.returncode:
+            raise ReplayError(f"Не удалось распаковать {pack.id} (код {proc.returncode}).")
     stage = temp / "ready"
     stage.mkdir()
     for name, digest in pack.files.items():
@@ -115,18 +172,20 @@ def _extract(pack: Pack, cab: bytes, temp: Path) -> None:
             path = folder(PACKS[pack.requires]) / name
         if not path.is_file() or sha(path) != digest:
             raise ReplayError(f"Не прошла проверка файла {name} из {pack.id}.")
+        (stage / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, stage / name)
     target = folder(pack)
     target.mkdir(parents=True, exist_ok=True)
-    for item in stage.iterdir():
-        item.replace(target / item.name)
+    for name in pack.files:
+        (target / name).parent.mkdir(parents=True, exist_ok=True)
+        (stage / name).replace(target / name)
     verify(pack)
 
 
 def fetch(target: str, *, source: Path | None = None, progress: Callable[[str], None] | None = None) -> None:
     """With a source directory, read only local files, even if an archive is missing."""
-    if os.name != "nt":
-        raise ReplayError("Для распаковки пакетов нужна Windows.")
+    if os.name != "nt" and os.environ.get("REPLAY_WINE") != "1":
+        raise ReplayError("Для распаковки пакетов нужна Windows или контейнер Replay.")
     HOME.mkdir(parents=True, exist_ok=True)
     for pack in required(target):
         if progress:
@@ -134,6 +193,6 @@ def fetch(target: str, *, source: Path | None = None, progress: Callable[[str], 
         try:
             verify(pack)
         except ReplayError:
-            cab = cabinet(_read_original(pack, source), pack)
+            data = _read_original(pack, source)
             with tempfile.TemporaryDirectory(dir=HOME) as temp:
-                _extract(pack, cab, Path(temp))
+                _extract(pack, data, Path(temp))
