@@ -141,6 +141,25 @@ def archive(app, path):
             raise RuntimeError("Corrupt release archive")
 
 
+def stop_test_wine(work):
+    """Close the disposable prefix before its directory or virtual display disappears."""
+    data = work / "voices"
+    prefix = data / "prefix"
+    if OS == "windows" or not prefix.is_dir():
+        return
+    servers = [
+        data / "wine/bin/wineserver",
+        data / "wine/Contents/Resources/wine/bin/wineserver",
+        Path("/Applications/Wine Stable.app/Contents/Resources/wine/bin/wineserver"),
+    ]
+    server = next((p for p in servers if p.is_file()), None) or shutil.which("wineserver")
+    if server:
+        # Never inherit WINEPREFIX from the environment running the build.
+        env = {**os.environ, "WINEPREFIX": str(prefix.resolve())}
+        subprocess.run([server, "-k"], env=env, timeout=15, check=False)
+        subprocess.run([server, "-w"], env=env, timeout=15, check=False)
+
+
 def smoke(path, work, source, ui_only):
     unpacked = work / "check"
     unpacked.mkdir()
@@ -168,6 +187,8 @@ def smoke(path, work, source, ui_only):
         if output.with_suffix(".log").exists():
             print(output.with_suffix(".log").read_text(encoding="utf-8"), file=sys.stderr)
         raise
+    finally:
+        stop_test_wine(work)
     if ui_only:
         if output.read_bytes() != b"ok":
             raise RuntimeError("GUI smoke test failed")
