@@ -1,73 +1,74 @@
 # SAPI4 Replay
 
-[![Docker](https://img.shields.io/badge/Docker-linux%2F386-2496ED?logo=docker&logoColor=white)](compose.yaml)
-[![Python](https://img.shields.io/badge/Python-3.12.16_slim-3776AB?logo=python&logoColor=white)](Dockerfile)
-[![Windows](https://img.shields.io/badge/Windows-x64-0078D4)](#приложение-для-windows)
+[![Checks](https://github.com/omkality/sapi4-replay/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/omkality/sapi4-replay/actions/workflows/checks.yml)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![Litestar](https://img.shields.io/badge/Litestar-Granian-202733)](app/main.py)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](compose.yaml)
 [![SAPI 4](https://img.shields.io/badge/SAPI_4-152_режима-19765F)](docs/voices.md)
 
-Старые синтезаторы Windows в браузере. Введи текст, выбери Бориса, Microsoft Sam, IBM Reed или другой голос и сохрани результат в WAV. Речь создают оригинальные движки SAPI 4 на твоём компьютере.
+Оригинальные голоса Windows 95 и XP на современном компьютере. Борис, Светлана, Microsoft Sam и другие старые синтезаторы читают текст и записывают результат в WAV. Можно работать в настольном приложении или подключить синтез к своему проекту через HTTP.
 
 <p align="center">
-  <img src="docs/readme/studio.png" width="920" alt="SAPI4 Replay с голосом Boris, настройками скорости и высоты и звуковой волной готовой фразы">
+  <img src="docs/readme/replay.png" width="920" alt="Настольный SAPI4 Replay с голосом Boris и волной готовой записи">
 </p>
 
-[Каталог и источники](docs/voices.md) · [Базовые пакеты](sapi4_replay/catalog.json) · [Дополнительные пакеты](sapi4_replay/extra.json)
+[Релизы](https://github.com/omkality/sapi4-replay/releases) · [Каталог голосов](docs/voices.md) · [Проверки](docs/voices.md#проверки-для-разработки)
 
-## Запуск в Docker
+## Настольное приложение
 
-В папке проекта выполни
+Скачай ZIP для своей системы из [Releases](https://github.com/omkality/sapi4-replay/releases) и распакуй целиком. Запусти `SAPI4Replay`. Python, Docker и работающий API для этого не нужны. В приложении доступен 51 базовый режим.
+
+1. Выбери голос и нажми **Загрузить пакет**. При первом запуске нужны оригинальные файлы движка.
+2. Введи текст и нажми **Прослушать** (`Ctrl+Enter`). Клавиша `Esc` остановит воспроизведение.
+3. Нажми **Сохранить WAV** (`Ctrl+S`). У Бориса выбраны скорость `128` и высота `77`. **Сброс** вернёт заводские `128 / 84`.
+
+На Windows работает встроенный x86-процесс с .NET Framework 4.x. На Linux x86-64 и macOS нужен Wine с WoW64. Если его нет, приложение предложит загрузить проверенную по SHA-256 сборку в собственную папку. Для Apple Silicon требуется Rosetta 2. Сведения о проверенных платформах и подписи смотри в описании конкретного релиза.
+
+## API в Docker
+
+Для полного каталога из 152 режимов нужен Docker Compose с поддержкой `linux/386`. В папке проекта выполни
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-Открой [127.0.0.1:8764](http://127.0.0.1:8764). Понадобится Docker Compose с поддержкой Linux-контейнеров `linux/386`. Python, Wine и компилятор на компьютере устанавливать не нужно.
+Открой [документацию API](http://127.0.0.1:8764/docs). Первый запуск загружает 18 архивов. Архивы и распакованные компоненты занимают около 160 МБ. Команда `docker compose down` останавливает сервисы, сохраняя голоса в томе Docker.
 
-- **Прослушать** (`Ctrl+Enter`) озвучит текст. **Сохранить WAV** (`Ctrl+S`) скачает файл. `Esc` остановит воспроизведение.
-- У Бориса выбраны скорость `128` и высота `77`. Есть быстрый вариант `144 / 77`. **Сброс** вернёт заводские `128 / 84`.
-- Первый запуск требует интернета. Образ занимает около 582 МБ на диске, архивы и извлечённые файлы ещё около 160 МБ. При сборке Docker дополнительно кэширует промежуточные слои.
-- Для другого порта задай `REPLAY_PORT`, например `REPLAY_PORT=8765` в файле `.env`. Команда `docker compose down` остановит сервис и сохранит том с голосами.
+| Метод | Путь | Результат |
+| --- | --- | --- |
+| GET | `/healthz` | Готовность движка и число режимов |
+| GET | `/api/voices` | Идентификаторы, примеры, диапазоны скорости и высоты |
+| POST | `/api/synthesize` | Монофонический PCM WAV, до 10 000 символов на запрос |
 
-Проверено в Docker Desktop на Windows x64. На Linux x86-64 требуется поддержка 32-битных приложений. На ARM, включая Apple Silicon, потребуется рабочая [эмуляция x86](https://docs.docker.com/build/building/multi-platform/). Проверить среду можно командой `docker run --rm --platform linux/386 python:3.12.16-slim-bookworm python -V`. Она проверяет запуск Python, для Wine нужна отдельная проверка синтеза.
-
-## HTTP API
-
-`GET /api/voices` возвращает список идентификаторов, примеры и диапазоны параметров. `POST /api/synthesize` принимает JSON с текстом до 10 000 символов и возвращает PCM WAV. Без `voice` выбран `boris`, без `speed` и `pitch` действуют заводские настройки движка.
-
-```powershell
-$body = '{"voice":"boris","text":"Тестирование. Выберите дверь.","speed":128,"pitch":77}'
-$client = [Net.WebClient]::new()
-$client.Proxy = $null
-$client.Headers['Content-Type'] = 'application/json'
-$wav = $client.UploadData('http://127.0.0.1:8764/api/synthesize', [Text.Encoding]::UTF8.GetBytes($body))
-[IO.File]::WriteAllBytes("$PWD\boris.wav", $wav)
-$client.Dispose()
+```sh
+curl -fsS http://127.0.0.1:8764/api/synthesize \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"Тестирование. Выберите дверь.","voice":"boris","speed":128,"pitch":77}' \
+  -o boris.wav
 ```
 
-Интерфейс слушает только `127.0.0.1`. Состояние сервиса доступно по адресу [`/healthz`](http://127.0.0.1:8764/healthz). Авторизации нет, оставь порт локальным.
+Без `voice` выбран `boris`. Если пропустить `speed` или `pitch`, движок использует исходное значение параметра.
 
-## Приложение для Windows
+Для настройки скопируй [`.env.example`](.env.example) в `.env`. `REPLAY_BIND` и `REPLAY_PORT` задают адрес и порт компьютера. `API_HOST` и `API_PORT` управляют Granian внутри контейнера. `WORKERS_NUM` задаёт число процессов API. Синтез остаётся последовательным из-за общих словарей и памяти старых движков. Сервис не требует авторизации, оставь доступ только с локального компьютера.
 
-[Настольная версия](docs/readme/replay.png) поддерживает 51 базовый режим. Для неё нужны Windows x64, Python 3.12+ с Tk и .NET Framework 4.x. Открой `Replay.pyw` двойным щелчком и нажми **Загрузить пакет** для выбранного голоса. Те же действия доступны в терминале.
+## Из исходников
 
-```powershell
-py -m sapi4_replay voices
-py -m sapi4_replay fetch boris
-py -m sapi4_replay say "Тестирование. Выберите дверь." -v boris --speed 128 --pitch 77 -o boris.wav
+```sh
+uv sync --frozen
+uv run python -m app voices
+uv run python -m app fetch boris
+uv run python -m app say "Тестирование." -v boris --speed 128 --pitch 77 -o boris.wav
+uv run granian --interface asgi app.main:app
 ```
 
-После `fetch` можно использовать библиотеку напрямую.
+Команды используют локальные голоса. Для GUI выполни `uv run python -m app`. На Windows можно открыть `Replay.pyw`. На Linux и macOS при работе из исходников укажи путь к собранному `Replay.exe` в `REPLAY_HOST`. В готовых сборках он уже внутри.
 
-```python
-from pathlib import Path
-from sapi4_replay import synthesize
+## Архитектура
 
-wav = synthesize("Сделайте выбор сейчас.", voice="boris", speed=128, pitch=77)
-Path("voice.wav").write_bytes(wav)
-```
+- [`app/voices`](app/voices) загружает каталоги, сверяет SHA-256 и извлекает файлы без запуска установщиков.
+- [`app/speech`](app/speech) выбирает режим по GUID и вызывает локальный адаптер Windows или Wine.
+- [`app/desktop`](app/desktop) содержит окно Tk, проигрыватель и подготовку Wine. Приложение вызывает синтез напрямую.
+- [`app/api`](app/api) и [`app/main.py`](app/main.py) описывают маршруты Litestar и подключение к движку. В Compose API работает на Granian, а [32-битный процесс Wine](app/worker) изолирован от сети и получает задания через Unix-сокет.
+- [`app/resources`](app/resources) содержит манифесты голосов и исходники нативных адаптеров.
 
-## Как это работает
-
-Replay проверяет SHA-256 архивов и извлечённых файлов, распаковывает их без запуска установщиков и выбирает режим по GUID. В Docker процесс [Wine x86](sapi4_replay/native/WineHost.cpp) работает без сети и общается с локальным веб-сервером через Unix-сокет. На Windows [процесс x86](sapi4_replay/native/Host.cs) собирается штатным компилятором C#. Регистрация голосов в системе не нужна.
-
-Сторонние движки скачиваются отдельно. Их условия использования, ограничения совместимости и инструкции для разработки собраны в [каталоге](docs/voices.md).
+Движки загружаются отдельно. Источники файлов, особенности лицензий и ограничения совместимости собраны в [каталоге](docs/voices.md).

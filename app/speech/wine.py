@@ -1,17 +1,49 @@
-"""Linux container adapter. No Windows Python installation or .NET runtime."""
+"""Invoke the Win32 host through Wine, either locally or in an isolated worker."""
 
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import uuid
 from pathlib import Path
 
-from .catalog import Pack, ReplayError
-from .packages import folder
+from app.voices.catalog import Pack, ReplayError
+from app.voices.packages import HOME, folder
 
 _lock = threading.Lock()
+NATIVE = Path(__file__).resolve().parents[1] / "resources/native"
+
+
+def wine_binary() -> str:
+    binary = os.environ.get("REPLAY_WINE_BIN") or shutil.which("wine") or shutil.which("wine64")
+    if binary:
+        return binary
+    for path in (
+        HOME / "wine/bin/wine",
+        HOME / "wine/Contents/Resources/wine/bin/wine",
+        Path("/Applications/Wine Stable.app/Contents/Resources/wine/bin/wine"),
+    ):
+        if path.is_file():
+            return str(path)
+    raise ReplayError("Нужен Wine с поддержкой WoW64. Можно указать путь в REPLAY_WINE_BIN.")
+
+
+def wine_env() -> dict[str, str]:
+    env = os.environ.copy()
+    env["WINEPREFIX"] = env.get("REPLAY_PREFIX", str(HOME / "prefix"))
+    env.setdefault("WINEDEBUG", "-all")
+    env.setdefault("WINEDLLOVERRIDES", "mscoree,mshtml=")
+    if not env.get("REPLAY_PREFIX"):
+        env.pop("WINEARCH", None)
+    # A frozen Python process changes the dynamic library search path. Do
+    # not let its bundled libraries override the system libraries used by Wine.
+    if "LD_LIBRARY_PATH_ORIG" in env:
+        env["LD_LIBRARY_PATH"] = env["LD_LIBRARY_PATH_ORIG"]
+    elif hasattr(sys, "_MEIPASS"):
+        env.pop("LD_LIBRARY_PATH", None)
+    return env
 
 
 def win(path: Path) -> str:
@@ -26,7 +58,10 @@ def invoke(pack: Pack, speech: Pack, settings: dict, params: dict) -> bytes:
         if pack.initializers:
             engine = root / "engine"
             shutil.copytree(folder(pack), engine)
-        env = os.environ.copy()
+        env = wine_env()
+        host = Path(os.environ.get("REPLAY_HOST", NATIVE / "Replay.exe"))
+        if not host.is_file():
+            raise ReplayError("Не найден Replay.exe. Собери x86-хост или укажи путь в REPLAY_HOST.")
         if pack.profile:
             env.update(LANG="ru_RU.UTF-8", LC_ALL="ru_RU.UTF-8")
             roaming = Path(env["WINEPREFIX"]) / "drive_c/users/wine/AppData/Roaming"
@@ -56,7 +91,7 @@ def invoke(pack: Pack, speech: Pack, settings: dict, params: dict) -> bytes:
         with (root / "out").open("w+b") as output, (root / "err").open("w+b") as error:
             try:
                 proc = subprocess.run(
-                    ["/usr/lib/wine/wine", "/app/host.exe", win(request)],
+                    [wine_binary(), host, win(request)],
                     stdin=subprocess.DEVNULL,
                     stdout=output,
                     stderr=error,

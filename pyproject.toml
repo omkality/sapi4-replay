@@ -1,29 +1,43 @@
 [project]
 name = "sapi4-replay"
-version = "0.2.0"
+version = "0.3.0"
 description = "Original SAPI 4 speech engines for Docker and Windows with WAV export and a local HTTP API"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-sapi4-replay = "sapi4_replay.__main__:main"
+sapi4-replay = "app.__main__:main"
 
 [project.gui-scripts]
-sapi4-player = "sapi4_replay.gui:main"
+sapi4-player = "app.desktop.window:main"
 
 [build-system]
 requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["sapi4_replay"]
+[tool.setuptools.packages.find]
+include = ["app*"]
+namespaces = false
 
 [tool.setuptools.package-data]
-sapi4_replay = ["catalog.json", "extra.json", "native/*.cs", "native/*.cpp", "studio.html"]
+app = ["resources/catalog/*.json", "resources/native/*.cs", "resources/native/*.cpp"]
 
 [dependency-groups]
+desktop = [
+    "libarchive-c>=5.1,<6; sys_platform != 'win32'",
+    "miniaudio>=1.61,<2; sys_platform == 'linux'",
+]
+api = [
+    "granian>=2.7.4,<3",
+    "litestar>=2.22.0,<3",
+    "msgspec>=0.19,<1",
+]
 dev = [
+    {include-group = "desktop"},
+    {include-group = "api"},
+    "httpx>=0.28.1,<0.29",
+    "testcontainers>=4.15,<5",
     "pytest>=9.0.2",
     "ruff>=0.14.14",
 ]
@@ -39,4 +53,7 @@ ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["integration: run real SAPI 4 engines using locally prepared files"]
+markers = [
+    "integration: requires a native host or Docker",
+    "containers: start a disposable Compose deployment with Testcontainers",
+]

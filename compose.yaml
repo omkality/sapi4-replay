@@ -1,29 +1,41 @@
 name: sapi4-replay
 
 x-container: &container
-  image: sapi4-replay:0.2.0
-  platform: linux/386
   user: "10001:10001"
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
   read_only: true
   init: true
   pids_limit: 180
+
+x-worker: &worker
+  <<: *container
+  image: sapi4-replay-worker:${REPLAY_TAG:-0.3.0}
+  platform: linux/386
   mem_limit: 1400m
   tmpfs:
     - /tmp:rw,exec,nosuid,nodev,size=805306368,mode=1777
 
+x-health: &health
+  interval: ${HEALTH_INTERVAL:-10s}
+  timeout: ${HEALTH_TIMEOUT:-5s}
+  retries: ${HEALTH_RETRIES:-5}
+  start_period: ${HEALTH_START_PERIOD:-60s}
+
 services:
   prepare:
-    <<: *container
+    <<: *worker
     network_mode: bridge
-    build: .
-    command: ["python", "-m", "sapi4_replay", "fetch", "all"]
+    build:
+      context: .
+      dockerfile: docker/worker.Dockerfile
+    command: ["python", "-m", "app", "fetch", "all"]
     volumes:
       - voices:/data
       - ./.local/downloads:/imports:ro
+
   replay:
-    <<: *container
+    <<: *worker
     pull_policy: never
     network_mode: none
     depends_on:
@@ -33,30 +45,32 @@ services:
       - voices:/data:ro
       - ipc:/ipc
     healthcheck:
-      test: ["CMD", "python", "-m", "sapi4_replay.gateway", "--check"]
-      interval: 5s
-      timeout: 4s
-      start_period: 60s
-      retries: 3
+      <<: *health
+      test: ["CMD-SHELL", "test -S /ipc/replay.sock"]
 
-  web:
+  api:
     <<: *container
-    pull_policy: never
+    image: sapi4-replay-api:${REPLAY_TAG:-0.3.0}
+    build: .
     network_mode: bridge
-    command: ["python", "-m", "sapi4_replay.gateway"]
+    mem_limit: 384m
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
     depends_on:
       replay:
         condition: service_healthy
+    environment:
+      API_PORT: &api-port ${API_PORT:-8000}
+    command: ["granian", "--interface", "asgi", "app.main:app", "--host", "${API_HOST:-0.0.0.0}", "--port", *api-port, "--workers", "${WORKERS_NUM:-1}"]
     volumes:
       - ipc:/ipc:ro
     ports:
-      - "127.0.0.1:${REPLAY_PORT:-8764}:8080"
+      - host_ip: "${REPLAY_BIND:-127.0.0.1}"
+        published: "${REPLAY_PORT:-8764}"
+        target: *api-port
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=3)"]
-      interval: 20s
-      timeout: 5s
-      start_period: 60s
-      retries: 3
+      <<: *health
+      test: ["CMD-SHELL", "curl -fsS --noproxy '*' http://127.0.0.1:$${API_PORT}/healthz > /dev/null"]
 
 volumes:
   voices:

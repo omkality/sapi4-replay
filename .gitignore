@@ -1,4 +1,8 @@
 .local/
+.env
+.env.*
+!.env.example
+*.spec
 .venv/
 __pycache__/
 *.py[cod]
@@ -19,4 +23,4 @@ dist/
 *.vce
 *.wav
 *.mp3
-voices/
+/voices/

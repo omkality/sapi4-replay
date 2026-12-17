@@ -7,20 +7,25 @@ import os
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import urllib.request
 import zipfile
 from collections.abc import Callable
 from pathlib import Path
 
-from .catalog import PACKS, Pack, ReplayError, required
+from app.voices.catalog import PACKS, Pack, ReplayError, required
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_HOME = (
-    ROOT / ".local"
-    if (ROOT / "pyproject.toml").exists()
-    else Path(os.environ.get("LOCALAPPDATA", ".")) / "SAPI4 Replay"
-)
+ROOT = Path(__file__).resolve().parents[2]
+if (ROOT / "pyproject.toml").exists():
+    DEFAULT_HOME = ROOT / ".local"
+elif sys.platform == "darwin":
+    DEFAULT_HOME = Path.home() / "Library/Application Support/SAPI4 Replay"
+else:
+    DEFAULT_HOME = (
+        Path(os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+        / "SAPI4 Replay"
+    )
 HOME = Path(os.environ.get("SAPI4_REPLAY_HOME", DEFAULT_HOME)).resolve()
 WINDOWS = Path(os.environ.get("SystemRoot", r"C:\Windows"))
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -42,7 +47,7 @@ def present(pack: Pack) -> bool:
 def verify(pack: Pack) -> None:
     base = folder(pack)
     if not present(pack):
-        raise ReplayError(f"Нужен пакет {pack.id}. Выполни py -m sapi4_replay fetch {pack.id}")
+        raise ReplayError(f"Нужен пакет {pack.id}. Выполни py -m app fetch {pack.id}")
     extra = {
         p.relative_to(base).as_posix().lower() for p in base.rglob("*") if p.is_file() or p.is_symlink()
     } - pack.files.keys()
@@ -153,6 +158,18 @@ def _extract(pack: Pack, data: bytes, temp: Path) -> None:
         _unpack_installshield(data, temp, unpacked, pack)
     elif pack.format == "inno":
         _unpack_inno(data, temp, unpacked, pack)
+    elif os.name != "nt" and not shutil.which("cabextract"):
+        # Desktop Linux and macOS can read LZX cabinets with libarchive.
+        # Do not let file names from the cabinet choose destination paths.
+        try:
+            import libarchive
+        except (ImportError, OSError) as exc:
+            raise ReplayError("Для распаковки CAB нужен libarchive или cabextract.") from exc
+        with libarchive.memory_reader(cabinet(data, pack), format_name="cab") as archive:
+            for entry in archive:
+                name = Path(entry.pathname).name.lower()
+                if name in pack.files:
+                    (unpacked / name).write_bytes(b"".join(entry.get_blocks()))
     else:
         (temp / "voice.cab").write_bytes(cabinet(data, pack))
         command = (
@@ -184,8 +201,6 @@ def _extract(pack: Pack, data: bytes, temp: Path) -> None:
 
 def fetch(target: str, *, source: Path | None = None, progress: Callable[[str], None] | None = None) -> None:
     """With a source directory, read only local files, even if an archive is missing."""
-    if os.name != "nt" and os.environ.get("REPLAY_WINE") != "1":
-        raise ReplayError("Для распаковки пакетов нужна Windows или контейнер Replay.")
     HOME.mkdir(parents=True, exist_ok=True)
     for pack in required(target):
         if progress:

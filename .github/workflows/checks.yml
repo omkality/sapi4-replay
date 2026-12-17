@@ -4,15 +4,17 @@ on:
   push:
     branches: [main, dev]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   test:
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [windows-latest, ubuntu-24.04]
         python: ["3.12", "3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -23,12 +25,18 @@ jobs:
       - run: uv run --frozen ruff check .
       - run: uv run --frozen ruff format --check .
       - run: uv run --frozen pytest -q -m "not integration"
-      - run: uv run --frozen python -m sapi4_replay voices
+      - run: uv run --frozen python -m app voices
 
   docker:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: docker compose config --quiet
-      - run: docker compose build prepare
-      - run: docker compose run --rm --no-deps prepare python -m sapi4_replay voices
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          python-version: "3.13"
+      - run: docker compose --env-file .env.example config --quiet
+      - if: github.event_name == 'pull_request'
+        run: docker compose build
+      - if: github.event_name != 'pull_request'
+        run: uv run --frozen pytest --containers -m containers -q -x

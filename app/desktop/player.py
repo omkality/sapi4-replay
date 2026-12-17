@@ -1,11 +1,12 @@
 """Asynchronous local playback and a peak envelope of the last rendered WAV."""
 
 import io
+import subprocess
+import sys
 import tempfile
 import time
 import tkinter as tk
 import wave
-import winsound
 from array import array
 from pathlib import Path
 
@@ -17,6 +18,7 @@ class Player(tk.Canvas):
         self.path = Path(self.temp.name) / "preview.wav"
         self.finished = finished
         self.job = None
+        self.output = None
         self.duration = 0.0
         self.peaks = []
         self.bind("<Configure>", self.draw)
@@ -57,13 +59,40 @@ class Player(tk.Canvas):
 
     def play(self):
         self.stop()
-        winsound.PlaySound(str(self.path), winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+        if sys.platform == "win32":
+            import winsound
+
+            winsound.PlaySound(str(self.path), winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+        elif sys.platform == "darwin":
+            self.output = subprocess.Popen(["/usr/bin/afplay", str(self.path)])
+        else:
+            import miniaudio
+
+            try:
+                stream = miniaudio.stream_file(str(self.path))
+                self.output = miniaudio.PlaybackDevice()
+                self.output.start(stream)
+            except miniaudio.MiniaudioError as exc:
+                if self.output:
+                    self.output.close()
+                    self.output = None
+                raise RuntimeError("Не удалось открыть аудиоустройство. Можно сохранить WAV.") from exc
         self.start = time.monotonic()
         self._tick()
 
     def stop(self):
         if self.job is not None:
-            winsound.PlaySound(None, 0)
+            if sys.platform == "win32":
+                import winsound
+
+                winsound.PlaySound(None, 0)
+            elif sys.platform == "darwin":
+                if self.output.poll() is None:
+                    self.output.terminate()
+                self.output.wait(timeout=2)
+            else:
+                self.output.close()
+            self.output = None
             self.after_cancel(self.job)
             self.job = None
             self.delete("cursor")

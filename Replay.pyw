@@ -3,7 +3,7 @@
 import tkinter.messagebox as dialogs
 
 try:
-    from sapi4_replay.gui import main
+    from app.desktop.window import main
 
     main()
 except Exception as error:

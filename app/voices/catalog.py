@@ -6,6 +6,8 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import NamedTuple, NotRequired, TypedDict
 
+CATALOG = Path(__file__).resolve().parents[1] / "resources/catalog"
+
 
 class ReplayError(Exception):
     """A problem the user can fix without a traceback."""
@@ -65,10 +67,10 @@ class Voice:
     pitch: Limits
 
 
-def _load() -> dict[str, Pack]:
-    data = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf-8"))
-    if os.environ.get("REPLAY_WINE") == "1":
-        data.update(json.loads(Path(__file__).with_name("extra.json").read_text(encoding="utf-8")))
+def load_packs(*, extended: bool = False) -> dict[str, Pack]:
+    data = json.loads((CATALOG / "catalog.json").read_text(encoding="utf-8"))
+    if extended:
+        data.update(json.loads((CATALOG / "extra.json").read_text(encoding="utf-8")))
     return {key: Pack(key, **item) for key, item in data.items()}
 
 
@@ -79,7 +81,7 @@ def localized(pack: Pack, item: Mode) -> Pack:
     return pack
 
 
-PACKS = _load()
+PACKS = load_packs(extended=os.environ.get("REPLAY_EXTENDED") == "1")
 VOICES = {
     key: Voice(key, item["name"], item["mode"], localized(pack, item), Limits(*item["speed"]), Limits(*item["pitch"]))
     for pack in PACKS.values()

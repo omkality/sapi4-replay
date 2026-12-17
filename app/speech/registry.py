@@ -1,7 +1,7 @@
 """Per-process registry values consumed by each speech engine."""
 
-from .catalog import Pack
-from .packages import folder
+from app.voices.catalog import Pack
+from app.voices.packages import folder
 
 
 def settings(pack: Pack) -> dict[str, dict[str, str]]:

@@ -1,14 +1,16 @@
 """Small Tk desktop application. All engine and download work runs off the UI thread."""
 
+import sys
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-from .catalog import PACKS, VOICES, ReplayError, Voice, required
-from .engine import synthesize
-from .packages import fetch, present
-from .player import Player
+from app.desktop.player import Player
+from app.desktop.runtime import WINE_SIZE, WINE_SOURCE, install_wine, needs_wine
+from app.speech.synthesis import synthesize
+from app.voices.catalog import PACKS, VOICES, ReplayError, Voice, required
+from app.voices.packages import fetch, present
 
 BG = "#151a22"
 SIDE = "#10141b"
@@ -17,7 +19,7 @@ EDGE = "#313c4b"
 INK = "#f3f6fa"
 MUTED = "#a3b2c5"
 MINT = "#65e5c4"
-FONT = "Segoe UI"
+FONT = {"win32": "Segoe UI", "darwin": "Helvetica"}.get(sys.platform, "DejaVu Sans")
 
 
 def row(parent, **pack):
@@ -107,7 +109,11 @@ class App:
         self.text.bind("<<Modified>>", self._edit)
         for option in (self.pitch, self.speed):
             option.trace_add("write", self.invalidate)
-        root.bind("<Control-KeyPress>", self._shortcut, add=True)
+        if sys.platform == "win32":
+            root.bind("<Control-KeyPress>", self._shortcut, add=True)
+        elif sys.platform == "darwin":
+            root.bind("<Command-Return>", lambda _: self.render())
+            root.bind("<Command-s>", lambda _: self.render(save=True))
 
     def _shortcut(self, event):
         # Windows with a Cyrillic keyboard layout reports non-Latin keysyms to Tk.
@@ -292,7 +298,7 @@ class App:
         if replace:
             self.example()
         for field, limits in zip(self.fields, (voice.speed, voice.pitch), strict=True):
-            field.config(from_=limits.low, to=limits.high)
+            field.config(from_=limits.low, to=limits.high, state="disabled" if limits.low == limits.high else "normal")
         if voice.id == "boris":
             self.presets.pack(side="right", padx=9)
             self.profile(128)
@@ -364,7 +370,7 @@ class App:
     def _download(self):
         target = self.voice.id
         missing = [p for p in required(target) if not present(p)]
-        files = ", ".join(p.id + ".exe" for p in missing)
+        files = ", ".join(p.urls[0].rsplit("/", 1)[-1] for p in missing)
         size = sum(p.size for p in missing) / 1_000_000
         msg = (
             f"Загрузить {files} ({size:.1f} МБ)?\n\n"
@@ -383,6 +389,16 @@ class App:
                 return
         if not available(self.voice):
             self._download()
+            return
+        if needs_wine():
+            if not messagebox.askokcancel(
+                "Wine 11.0",
+                f"Для синтеза нужен Wine. Скачать сборку {WINE_SOURCE} с GitHub ({WINE_SIZE / 1e6:.1f} МБ) "
+                "и распаковать её в папку приложения? Системные пакеты останутся без изменений.",
+                parent=self.root,
+            ):
+                return
+            self._job("Загрузка и проверка Wine…", install_wine, lambda _: self.render(save))
             return
         output = None
         if save:

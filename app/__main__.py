@@ -5,15 +5,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .catalog import PACKS, VOICES, ReplayError
-from .engine import build_host, modes, synthesize
-from .packages import fetch, present
+from app.speech.synthesis import modes, synthesize
+from app.speech.windows import build_host
+from app.voices.catalog import PACKS, VOICES, ReplayError
+from app.voices.packages import fetch, present
 
 
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(
-        prog="python -m sapi4_replay", description="Старые голоса SAPI 4 для Docker и Windows"
-    )
+    root = argparse.ArgumentParser(prog="python -m app", description="Старые голоса SAPI 4 для Docker и Windows")
     commands = root.add_subparsers(dest="cmd")
     commands.add_parser("gui", help="открыть окно программы")
     voices = commands.add_parser("voices", help="показать каталог")
@@ -35,9 +34,7 @@ def parser() -> argparse.ArgumentParser:
 
 def run(args: argparse.Namespace) -> None:
     if args.cmd in (None, "gui"):
-        if sys.platform != "win32":
-            raise ReplayError("В Docker открой веб-интерфейс в браузере.")
-        from .gui import main
+        from app.desktop.window import main
 
         main()
     elif args.cmd == "voices":
@@ -61,7 +58,7 @@ def run(args: argparse.Namespace) -> None:
         print(f"Проверено режимов SAPI 4 по GUID  {count}/{len(VOICES)}")
     elif args.cmd == "say":
         if not args.output and sys.platform != "win32":
-            raise ReplayError("В Docker укажи путь для WAV через -o или открой веб-интерфейс.")
+            raise ReplayError("Для записи WAV укажи путь через -o.")
         if args.output and args.output.suffix.lower() != ".wav":
             raise ReplayError("Для вывода укажи имя файла с расширением .wav.")
         text = args.text
