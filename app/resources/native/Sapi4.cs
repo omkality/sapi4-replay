@@ -89,13 +89,33 @@ namespace Replay {
     [ComVisible(true), ClassInterface(ClassInterfaceType.None)]
     public sealed class Sink : ISink {
         public volatile bool Started, Stopped;
+        public volatile int LastStop;
         public void AttribChanged(uint a) {}
         public void AudioStart(ulong p) {
             Started = true;
+            Stopped = false;
         }
         public void AudioStop(ulong p) {
+            LastStop = Environment.TickCount;
             Stopped = true;
         }
         public void Visual(ulong p, ushort ipa, ushort engine, uint hints, IntPtr mouth) {}
+    }
+
+    [ComVisible(true), Guid("E4963D40-C743-11cd-80E5-00AA003E4B50"),
+     InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    public interface IBufferSink {
+        void Done(ulong position, uint flags);
+        void Started(ulong position);
+        void Bookmark(ulong position, uint id);
+        void WordPosition(ulong position, uint offset);
+    }
+
+    [ComVisible(true), ClassInterface(ClassInterfaceType.None)]
+    public sealed class BufferSink : IBufferSink {
+        public void Done(ulong position, uint flags) {}
+        public void Started(ulong position) {}
+        public void Bookmark(ulong position, uint id) {}
+        public void WordPosition(ulong position, uint offset) {}
     }
 }

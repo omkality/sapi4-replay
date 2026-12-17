@@ -10,7 +10,7 @@ FROM ${PYTHON_BASE}
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /service
-ENV PATH="/service/.venv/bin:${PATH}" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 REPLAY_EXTENDED=1
+ENV PATH="/service/.venv/bin:${PATH}" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 ENV REPLAY_SOCKET=/ipc/replay.sock
 COPY --from=dependencies /service/.venv /service/.venv
 COPY app/ /service/app/

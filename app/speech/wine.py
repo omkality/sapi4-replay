@@ -73,6 +73,18 @@ def win(path: Path) -> str:
     return "Z:" + str(path).replace("/", "\\")
 
 
+def profile_dir(prefix: Path, profile: str) -> Path:
+    import pwd
+
+    # Wine uses the Unix account name. The numeric Docker UID has no passwd
+    # entry, so its prefix is created with Wine's fallback user.
+    try:
+        user = pwd.getpwuid(os.getuid()).pw_name
+    except KeyError:
+        user = "wine"
+    return prefix / "drive_c/users" / user / "AppData/Roaming" / profile
+
+
 def invoke(pack: Pack, speech: Pack, settings: dict, params: dict) -> bytes:
     # Old engines use named shared memory and global user dictionaries.
     with _lock, tempfile.TemporaryDirectory() as work:
@@ -89,8 +101,9 @@ def invoke(pack: Pack, speech: Pack, settings: dict, params: dict) -> bytes:
         prepare_prefix(binary, env)
         if pack.profile:
             env.update(LANG="ru_RU.UTF-8", LC_ALL="ru_RU.UTF-8")
-            roaming = Path(env["WINEPREFIX"]) / "drive_c/users/wine/AppData/Roaming"
-            shutil.copytree(engine / "profile", roaming / pack.profile, dirs_exist_ok=True)
+            profile = profile_dir(Path(env["WINEPREFIX"]), pack.profile)
+            if not profile.exists():
+                shutil.copytree(engine / "profile", profile)
         dest = root / "voice.wav"
         text = params.get("Text", [])
         fields = [
@@ -106,7 +119,7 @@ def invoke(pack: Pack, speech: Pack, settings: dict, params: dict) -> bytes:
         ]
         for key, values in settings.items():
             for name, value in values.items():
-                value = value.replace("{folder}", win(engine)).replace(str(folder(pack)), win(engine))
+                value = value.replace(str(folder(pack)), win(engine))
                 fields.extend((key, name, value))
         fields.extend(("", *pack.initializers, "", *text, ""))
         request = root / "request.bin"

@@ -9,7 +9,7 @@ from app.voices import catalog, packages
 
 @pytest.fixture(scope="module")
 def all_packs():
-    return catalog.load_packs(extended=True)
+    return catalog.load_packs()
 
 
 def test_container_manifest(all_packs):

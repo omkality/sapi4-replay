@@ -1,0 +1,110 @@
+{
+  "captin": {
+    "setup": {
+      "captain.dll": [0, 381440],
+      "data/langs.conf": [518835, 519547],
+      "data/ru.conf": [519547, 521741],
+      "data/ru_lat.conf": [521741, 525525],
+      "data/ua.conf": [525525, 527839],
+      "data/ua_lat.conf": [527839, 531627],
+      "dsp.dll": [381440, 508416],
+      "license.txt": [508416, 509946],
+      "profile/captain.ini": [531627, 532043],
+      "profile/data/langs.conf": [518835, 519547],
+      "profile/data/ru.conf": [519547, 521741],
+      "profile/data/ru_lat.conf": [521741, 525525],
+      "profile/data/ua.conf": [525525, 527839],
+      "profile/data/ua_lat.conf": [527839, 531627],
+      "readme.txt": [509946, 518835]
+    }
+  },
+  "chatterbox": {
+    "setup": {
+      "adder32.dll": [397824, 466976],
+      "cb.dll": [0, 270848],
+      "data/latin.ini": [5187589, 5188648],
+      "dict/adjectiv.dic": [4068795, 4518707],
+      "dict/adjectiv.ind": [4518707, 4533013],
+      "dict/adverb.dic": [4533013, 4717487],
+      "dict/adverb.ind": [4717487, 4725191],
+      "dict/noun.dic": [4725191, 4987373],
+      "dict/noun.ind": [4987373, 4998139],
+      "dict/numeral.dic": [4998139, 4998452],
+      "dict/numeral.ind": [4998452, 4998550],
+      "dict/other.dic": [4998550, 5020822],
+      "dict/other.ind": [5020822, 5021840],
+      "dict/verb.dic": [5021840, 5165462],
+      "dict/verb.ind": [5165462, 5170378],
+      "dict/yo.dic": [5170378, 5173812],
+      "dict/yo.ind": [5173812, 5174270],
+      "dsp.dll": [270848, 397824],
+      "license.txt": [5188648, 5190702],
+      "logouta.txt": [466976, 2603419],
+      "profile/cb.ini": [5186230, 5186846],
+      "profile/en.txt": [5186846, 5187125],
+      "profile/ru.txt": [5187125, 5187589],
+      "readme.txt": [5190702, 5199057],
+      "rules/adjectiv.rul": [5174270, 5174664],
+      "rules/noun.rul": [5174664, 5181080],
+      "rules/numeral.rul": [5181080, 5181922],
+      "rules/u.rul": [0, 0],
+      "rules/verb.rul": [5181922, 5186230],
+      "spmdi.dll": [2603419, 3700155],
+      "spmdict.dll": [3700155, 3982779],
+      "spme.dll": [3982779, 4068795]
+    }
+  },
+  "viavoice66": {
+    "VVFRENCH/DATA2.CAB": {
+      "fra.uil": [343977, 365264],
+      "fra50.syn": [895883, 1585758],
+      "framfilt.dll": [365264, 391663],
+      "readme.txt": [886336, 895883],
+      "torrent.dll": [420517, 627990]
+    },
+    "VVGERMAN/DATA2.CAB": {
+      "deu.uil": [343977, 365342],
+      "deu50.syn": [895700, 1514526],
+      "deumfilt.dll": [365342, 391475]
+    },
+    "vvenglish/DATA2.CAB": {
+      "enu.uil": [343977, 365135],
+      "enu50.syn": [896269, 1780515],
+      "enumfilt.dll": [365135, 392044]
+    },
+    "vvenglishu/DATA2.CAB": {
+      "eng.uil": [343977, 364808],
+      "eng50.syn": [869033, 1714801]
+    },
+    "vvfinnish/DATA2.CAB": {
+      "fin.uil": [343975, 365055],
+      "fin50.syn": [869312, 1368664]
+    },
+    "vvfrenchc/DATA2.CAB": {
+      "frc.uil": [343977, 365264],
+      "frc50.syn": [869489, 1430793],
+      "ibmcmm.dll": [365264, 394119],
+      "ibmeci.dll": [512, 106627],
+      "ibmeci50.dll": [512, 106627],
+      "ibmecidesk.dll": [106627, 212401],
+      "ibmtts50.dll": [212401, 343977],
+      "torrent31.dll": [601592, 825100]
+    },
+    "vvitalian/DATA2.CAB": {
+      "ita.uil": [372832, 394165],
+      "ita50.syn": [869535, 1266732]
+    },
+    "vvportuguese/DATA2.CAB": {
+      "ptb.uil": [372832, 394072],
+      "ptb50.syn": [869442, 1251067]
+    },
+    "vvspanish/DATA2.CAB": {
+      "esp.uil": [343977, 365302],
+      "esp50.syn": [869527, 1262110]
+    },
+    "vvspanishm/DATA2.CAB": {
+      "esm.uil": [343977, 365303],
+      "esm50.syn": [869528, 1260829]
+    }
+  }
+}

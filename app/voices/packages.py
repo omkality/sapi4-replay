@@ -2,7 +2,6 @@
 
 import hashlib
 import http.client
-import io
 import os
 import shutil
 import struct
@@ -10,10 +9,10 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
-import zipfile
 from collections.abc import Callable
 from pathlib import Path
 
+from app.voices.archives import unpack_zip
 from app.voices.catalog import PACKS, Pack, ReplayError, required
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -105,59 +104,13 @@ def _read_original(pack: Pack, source: Path | None) -> bytes:
     return data
 
 
-def _unpack_installshield(data: bytes, temp: Path, unpacked: Path, pack: Pack) -> None:
-    # Each language has its own InstallShield header and split data cabinets.
-    # Ignore all setup executables and only copy the pinned payload files.
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        for item in archive.infolist():
-            path = Path(item.filename.replace("\\", "/").lower())
-            if path.name not in {"data1.hdr", "data1.cab", "data2.cab"}:
-                continue
-            if path.is_absolute() or ".." in path.parts:
-                raise ReplayError("Некорректный путь в архиве.")
-            out = temp / "input" / path
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(archive.read(item))
-    for header in sorted((temp / "input").rglob("data1.hdr")):
-        dest = header.parent / "extracted"
-        subprocess.run(["unshield", "-d", dest, "x", header], capture_output=True, check=True, timeout=60)
-        for path in dest.rglob("*"):
-            key = path.name.lower()
-            if key in pack.files and path.is_file() and sha(path) == pack.files[key]:
-                shutil.copyfile(path, unpacked / key)
-
-
-def _unpack_inno(data: bytes, temp: Path, unpacked: Path, pack: Pack) -> None:
-    # These ZIPs have DOS-encoded filenames. Identify content by digest, never
-    # use a path from the archive as a destination for an engine file.
-    source = temp / "source"
-    source.mkdir()
-    installer = temp / "setup.exe"
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        for index, item in enumerate(archive.infolist()):
-            if item.is_dir():
-                continue
-            dest = installer if item.filename.lower().endswith(".exe") else source / str(index)
-            dest.write_bytes(archive.read(item))
-    subprocess.run(
-        ["innoextract", "--silent", "--output-dir", source, installer], capture_output=True, check=True, timeout=60
-    )
-    by_hash = {sha(path): path for path in source.rglob("*") if path.is_file() and not path.is_symlink()}
-    for name, digest in pack.files.items():
-        if digest in by_hash:
-            (unpacked / name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(by_hash[digest], unpacked / name)
-
-
 def _extract(pack: Pack, data: bytes, temp: Path) -> None:
     if pack.hashes.get(hashlib.sha256(data).hexdigest()) != len(data):
         raise ReplayError(f"Не совпала SHA-256 архива {pack.id}.")
     unpacked = temp / "unpacked"
     unpacked.mkdir()
-    if pack.format == "installshield":
-        _unpack_installshield(data, temp, unpacked, pack)
-    elif pack.format == "inno":
-        _unpack_inno(data, temp, unpacked, pack)
+    if pack.format in {"installshield", "inno"}:
+        unpack_zip(pack, data, unpacked)
     elif os.name != "nt" and not shutil.which("cabextract"):
         # Desktop Linux and macOS can read LZX cabinets with libarchive.
         # Do not let file names from the cabinet choose destination paths.

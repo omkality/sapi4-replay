@@ -1,17 +1,17 @@
 # Каталог SAPI4 Replay
 
-В Docker доступны **152 режима SAPI 4** для 15 локалей, включая региональные варианты. У каждого режима свой GUID. В число режимов входят эффекты, двуязычные варианты, телефонные профили и настройки по умолчанию. При синтезе примеров из каталога получилось 130 разных последовательностей PCM. По этим данным нельзя определить точное число уникальных тембров.
+В настольном приложении и API доступны **152 режима SAPI 4** для 15 локалей, включая региональные варианты. У каждого режима свой GUID. В число режимов входят эффекты, двуязычные варианты, телефонные профили и настройки по умолчанию. При синтезе примеров из каталога получилось 130 разных последовательностей PCM. По этим данным нельзя определить точное число уникальных тембров.
 
 | Движки | Настольное приложение | Docker |
 | --- | ---: | ---: |
 | L&H TTS3000 | 20 | 20 |
 | Microsoft TTS | 21 | 21 |
 | L&H TruVoice | 10 | 10 |
-| L&H V6.03 | | 12 |
-| IBM ViaVoice 6.6 | | 79 |
-| Капитан | | 8 |
-| Chatterbox | | 2 |
-| **Всего** | **51** | **152** |
+| L&H V6.03 | 12 | 12 |
+| IBM ViaVoice 6.6 | 79 | 79 |
+| Капитан | 8 | 8 |
+| Chatterbox | 2 | 2 |
+| **Всего** | **152** | **152** |
 
 Используй идентификатор в поле `voice` HTTP API. В CLI на Windows укажи его после `-v`. В [базовом](../app/resources/catalog/catalog.json) и [дополнительном](../app/resources/catalog/extra.json) каталогах для каждого режима указаны GUID, `speed` и `pitch`. Три числа означают минимальное, исходное и максимальное значения. Ноль оставляет параметр движка без изменений.
 
@@ -46,9 +46,9 @@
 
 Эффекты, шёпот, телефонные режимы и RoboSoft входят в `msttsl`. Частота WAV у TruVoice равна 11 025 Гц, у телефонных режимов 8 000 Гц, у остальных режимов Microsoft 22 050 Гц. Все проверенные режимы выдают 16-битный монофонический PCM.
 
-## Дополнительные режимы Docker
+## L&H V6.03, IBM ViaVoice, Капитан и Chatterbox
 
-| Движок | Локаль | Идентификаторы для HTTP API |
+| Движок | Локаль | Идентификаторы для поиска и API |
 | --- | --- | --- |
 | L&H V6.03 | `en-US` | `lh-alex`, `lh-biff`, `lh-deep-douglas`, `lh-eager-eddie`, `lh-grandpa-amos`, `lh-julia`, `lh-melvin`, `lh-michael`, `lh-michelle`, `lh-peter`, `lh-sidney`, `lh-wanda` |
 | IBM ViaVoice 6.6 | `en-US` | `ibm-us-default`, `ibm-us-grandma`, `ibm-us-grandpa`, `ibm-us-reed`, `ibm-us-reed-tel`, `ibm-us-sandy`, `ibm-us-shelley`, `ibm-us-shelley-tel` |
@@ -75,8 +75,10 @@
 - Из [архива LouisGameDev](https://github.com/LouisGameDev/Microsoft-Sam-Mary-Mike-TruVoice-WSAPI4) взяты `spchapi.exe` с библиотекой `speech.dll` и `msttsl.exe`. В [архиве Microsoft Voices](https://datajake.braillescreen.net/TTS/SAPI/Microsoft/Voices/) есть копия `msttsl.exe` и дополнительный `msttsv.exe`.
 - У 13 из 14 базовых исходных EXE Windows подтвердила цифровую подпись Microsoft. У `msttsv.exe` подписи нет. Из него используются только `brutus.vce` и `freddy.vce`. Они побайтно совпали с файлами из `mstts.exe`. Библиотека `msttssyn.dll` берётся из подписанного `msttsl.exe`.
 - Американский пакет `lhttsenu.exe` с Michelle и Michael доступен в [архиве L&H](https://datajake.braillescreen.net/TTS/SAPI/L%26H/). Из [архива IBM](https://datajake.braillescreen.net/TTS/EloquenceAndViaVoice/SAPI4/) используется `IBM-ViaVoice_TTS-SAPI4.zip`.
-- В [Мифотеке](https://mifoteka.ru/tts/synths/) сохранились [Капитан](https://mifoteka.ru/tts/synths/captin.htm) и [Chatterbox](https://mifoteka.ru/tts/synths/chatterbox.htm). Установщики не подписаны. Они распаковываются программой `innoextract` внутри Docker.
+- В [Мифотеке](https://mifoteka.ru/tts/synths/) сохранились [Капитан](https://mifoteka.ru/tts/synths/captin.htm) и [Chatterbox](https://mifoteka.ru/tts/synths/chatterbox.htm). Установщики не подписаны. Сами установщики не запускаются.
 - Полные URL, размеры, SHA-256 архивов и отдельных компонентов указаны в манифестах. Хеши позволяют сверить содержимое с проверенным при составлении каталога экземпляром. Они не гарантируют безопасность старого кода.
+
+Для трёх закреплённых ZIP [карта файлов](../app/resources/catalog/layouts.json) задаёт диапазоны байтов. В IBM это блоки DEFLATE в кабинетах InstallShield. Для «Капитана» и Chatterbox это позиции после распаковки LZMA. Форматы описаны в проектах [unshield](https://github.com/twogood/unshield) и [innoextract](https://github.com/dscharrer/innoextract/blob/master/src/stream/exefilter.hpp). При смене исходного архива нужно заново сверить диапазоны и контрольные суммы всех извлечённых файлов.
 
 Сторонние установщики и библиотеки не входят в репозиторий и образ Docker. Сохраняются входящие в пакеты файлы лицензий. Условия использования определяют правообладатели.
 
@@ -98,7 +100,7 @@ docker compose exec -T replay python -m app check
 
 В исходном проекте оригиналы хранятся в `.local/downloads/`, проверенные файлы в `.local/packs/`, собранный процесс x86 в `.local/bin/`. При установке из wheel используется папка `%LOCALAPPDATA%\SAPI4 Replay`. Переменная `SAPI4_REPLAY_HOME` меняет это расположение.
 
-Для переноса на другой компьютер можно указать папку с собственными оригинальными EXE. Имя файла может отличаться. Для русского языка понадобятся `spchapi.exe` и `lhttsrur.exe` с известными контрольными суммами.
+Для переноса на другой компьютер можно указать папку с собственными оригинальными EXE и ZIP. Имя файла может отличаться. Для русского языка понадобятся `spchapi.exe` и `lhttsrur.exe` с известными контрольными суммами.
 
 ```powershell
 py -m app fetch boris --from "D:\SAPI4"
@@ -111,7 +113,7 @@ py -m app check
 
 - Программа вызывает только режимы из каталога. Для интеграций доступны WAV, HTTP API и библиотека Python. Список системных голосов SAPI 5 не меняется.
 - Проверена Windows 10 x64, сборка 19045. Отдельных прогонов под Windows 11 и Windows on ARM не было. Нужна поддержка 32-разрядных приложений.
-- В настольной версии Windows движок выполняется в отдельном процессе с правами текущего пользователя. Это не песочница. Временная ветка `HKCU\Software\Sapi4Replay_<GUID>` служит для настроек одного экземпляра движка.
+- В настольной версии Windows движок выполняется в отдельном процессе с правами текущего пользователя. Это не песочница. Временная ветка `HKCU\Software\Sapi4Replay_<GUID>` служит для настроек одного экземпляра движка. «Капитан» и Chatterbox также могут создать собственные настройки в `%APPDATA%\CaptainTTS` и `%APPDATA%\Chatterbox`.
 - Синтезатор читает обычный текст. Длинные фразы делятся на части до 220 символов. Обратная косая черта, управляющие символы и символы за пределами основной многоязычной плоскости Unicode заменяются пробелами.
 
 ## Проверки для разработки
@@ -123,7 +125,7 @@ uv run ruff format --check .
 uv run pytest -q -m "not integration"
 ```
 
-Для нативных тестов подготовь базовые пакеты голосов. В Linux и macOS потребуется Wine и путь к собранному x86-хосту в `REPLAY_HOST`. На Windows хост собирается автоматически.
+Для нативных тестов подготовь все пакеты голосов. В Linux и macOS потребуется Wine и путь к собранному x86-хосту в `REPLAY_HOST`. На Windows хост собирается автоматически.
 
 ```sh
 uv run --frozen python -m app fetch all

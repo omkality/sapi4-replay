@@ -4,6 +4,7 @@ import contextlib
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import uuid
@@ -71,19 +72,41 @@ def invoke(pack: Pack, speech: Pack, settings: dict, params: dict) -> bytes:
     session = uuid.uuid4()
     request = {
         "Session": str(session),
-        "Folder": str(folder(pack)),
         "Speech": str(folder(speech) / "speech.dll"),
         "Library": pack.library,
         "ClassId": pack.class_id,
-        "Keys": settings,
+        "Initializers": pack.initializers,
         **params,
     }
     with tempfile.TemporaryDirectory() as temp:
+        engine = folder(pack)
+        env = {**os.environ, "TEMP": temp, "TMP": temp}
+        if pack.initializers:
+            # IBM and the Russian engines write dictionaries during registration.
+            # Work on disposable copies, including the per-user settings.
+            engine = shutil.copytree(engine, Path(temp) / "engine")
+            roaming = Path(temp) / "user"
+            roaming.mkdir()
+            env.update(APPDATA=str(roaming), LOCALAPPDATA=str(roaming))
+            if pack.profile:
+                shutil.copytree(engine / "profile", roaming / pack.profile)
+            settings = {
+                **settings,
+                **{
+                    rf"Software\Microsoft\Windows\CurrentVersion\Explorer\{key}": {
+                        "AppData": str(roaming),
+                        "Local AppData": str(roaming),
+                    }
+                    for key in ("Shell Folders", "User Shell Folders")
+                },
+            }
+        request["Folder"] = str(engine)
+        request["Keys"] = settings
         try:
             proc = subprocess.run(
                 [host],
                 cwd=temp,
-                env={**os.environ, "TEMP": temp, "TMP": temp},
+                env=env,
                 input=json.dumps(request).encode(),
                 capture_output=True,
                 creationflags=HIDDEN,

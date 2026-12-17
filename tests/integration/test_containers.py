@@ -15,7 +15,7 @@ def test_granian_health_and_docs(api_client):
 
 
 def test_all_modes(live_voices, api_client, assert_pcm):
-    packs = catalog.load_packs(extended=True)
+    packs = catalog.load_packs()
     assert set(live_voices) == {key for pack in packs.values() for key in pack.voices}
     for key, voice in live_voices.items():
         data = {"voice": key, "text": voice["example"], "speed": voice["speed"][1], "pitch": voice["pitch"][1]}

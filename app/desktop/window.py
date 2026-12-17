@@ -4,6 +4,7 @@ import sys
 import tkinter as tk
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from queue import SimpleQueue
 from tkinter import filedialog, messagebox, ttk
 
 from app.desktop.player import Player
@@ -124,7 +125,7 @@ class App:
             event.widget.event_generate(f"<<{key}>>")
 
     def _sidebar(self):
-        side = tk.Frame(self.root, bg=SIDE, width=264)
+        side = tk.Frame(self.root, bg=SIDE, width=284)
         side.pack(side="left", fill="y")
         side.pack_propagate(False)
         header = row(side, padx=20, pady=(23, 24))
@@ -142,8 +143,12 @@ class App:
         button(search_box, " × ", lambda: self.search.set(""), link=True).pack(side="right", padx=3)
         self.search.trace_add("write", self._filter)
         self.root.bind("<Control-f>", lambda _: search.focus_set())
-        self.local = label(side, color=MUTED, size=9)
-        self.local.pack(side="bottom", anchor="w", padx=22, pady=14)
+        footer = tk.Frame(side, bg=SIDE)
+        footer.pack(side="bottom", fill="x", padx=18, pady=12)
+        self.local = label(footer, color=MUTED, size=9)
+        self.local.pack(side="left")
+        self.get_all = button(footer, "Загрузить все", lambda: self._download(all_packs=True), link=True)
+        self.get_all.pack(side="right")
         style = ttk.Style()
         style.theme_use("clam")
         style.configure(
@@ -258,9 +263,11 @@ class App:
         label(actions, "Ctrl + Enter", MUTED, 9).pack(side="left", padx=12)
 
     def _refresh(self):
-        self.ready = {key for key, pack in PACKS.items() if present(pack)} if present(PACKS["spchapi"]) else set()
+        installed = {key for key, pack in PACKS.items() if present(pack)}
+        self.ready = {key for key in installed if all(p.id in installed for p in required(key))}
         total = sum(v.pack.id in self.ready for v in VOICES.values())
-        self.local.config(text=f"Загружено режимов   {total} из {len(VOICES)}")
+        self.local.config(text=f"На диске   {total} / {len(VOICES)}")
+        self._controls()
         self._filter()
 
     def _filter(self, *_):
@@ -276,7 +283,7 @@ class App:
                     "",
                     "end",
                     iid=v.id,
-                    values=("  " + v.name, v.pack.locale + "  "),
+                    values=("  " + v.name + (" · V6.03" if v.pack.id == "lhttsenu" else ""), v.pack.locale + "  "),
                     tags=() if v.pack.id in self.ready else ("missing",),
                 )
         self.count.config(text=f"{len(self.tree.get_children())} / {len(VOICES)}")
@@ -338,6 +345,7 @@ class App:
 
     def _controls(self):
         ready = available(self.voice)
+        self.get_all.config(state="disabled" if self.busy or len(self.ready) == len(PACKS) else "normal")
         self.state.config(text="●  На диске" if ready else "○  Пакет не загружен")
         self.play.config(
             text="▶   Прослушать" if ready else "Загрузить пакет", state="disabled" if self.busy else "normal"
@@ -347,13 +355,16 @@ class App:
     def play_finished(self):
         self._controls()
 
-    def _job(self, title, work, done):
+    def _job(self, title, work, done, *, progress=None):
         self.busy = True
         self.status.config(text=title)
         self._controls()
         future = self.executor.submit(work)
 
         def poll():
+            if progress is not None:
+                while not progress.empty():
+                    self.status.config(text=progress.get())
             if not future.done():
                 self.root.after(50, poll)
                 return
@@ -367,10 +378,13 @@ class App:
 
         poll()
 
-    def _download(self):
-        target = self.voice.id
+    def _download(self, *, all_packs=False):
+        target = "all" if all_packs else self.voice.id
         missing = [p for p in required(target) if not present(p)]
-        files = ", ".join(p.urls[0].rsplit("/", 1)[-1] for p in missing)
+        if not missing:
+            self._refresh()
+            return
+        files = "все недостающие пакеты" if all_packs else ", ".join(p.urls[0].rsplit("/", 1)[-1] for p in missing)
         size = sum(p.size for p in missing) / 1_000_000
         msg = (
             f"Загрузить {files} ({size:.1f} МБ)?\n\n"
@@ -378,7 +392,26 @@ class App:
             "На них действуют условия правообладателей."
         )
         if messagebox.askokcancel("Загрузка компонентов", msg, parent=self.root):
-            self._job("Загрузка и проверка…", lambda: fetch(target), lambda _: self._refresh())
+            progress = SimpleQueue()
+            order = {p.id: i for i, p in enumerate(missing, start=1)}
+
+            def report(key):
+                if key in order:
+                    progress.put(f"Пакет {order[key]} / {len(missing)}   ·   {key}")
+
+            def install():
+                try:
+                    fetch(target, progress=report)
+                except (ReplayError, OSError) as exc:
+                    return exc
+                return None
+
+            def finish(error):
+                self._refresh()
+                if error:
+                    raise error
+
+            self._job("Загрузка и проверка…", install, finish, progress=progress)
 
     def render(self, save=False):
         if self.busy:
