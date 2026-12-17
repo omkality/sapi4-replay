@@ -36,19 +36,22 @@ def build_host(work):
     native = ROOT / "app/resources/native"
     if OS == "windows":
         csc = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework/v4.0.30319/csc.exe"
-        run(
-            csc,
-            "/nologo",
-            "/codepage:65001",
-            "/optimize+",
-            "/platform:x86",
-            "/target:exe",
-            "/r:System.Windows.Forms.dll",
-            "/r:System.Web.Extensions.dll",
-            f"/out:{host}",
-            native / "Host.cs",
-            native / "Sapi4.cs",
-        )
+        for binary in (host, work / "Replay.ru.exe"):
+            manifest = native / "Chatterbox.manifest"
+            run(
+                csc,
+                "/nologo",
+                "/codepage:65001",
+                "/optimize+",
+                "/platform:x86",
+                "/target:exe",
+                "/r:System.Windows.Forms.dll",
+                "/r:System.Web.Extensions.dll",
+                f"/out:{binary}",
+                *([f"/win32manifest:{manifest}"] if binary != host else []),
+                native / "Host.cs",
+                native / "Sapi4.cs",
+            )
     elif compiler := shutil.which("i686-w64-mingw32-g++-posix") or shutil.which("i686-w64-mingw32-g++"):
         run(
             compiler,
@@ -120,6 +123,7 @@ def freeze(work, wine_host):
         f"{ROOT / 'app/resources/catalog'}:app/resources/catalog",
         "--add-data",
         f"{host}:app/resources/native",
+        *(["--add-data", f"{work / 'Replay.ru.exe'}:app/resources/native"] if OS == "windows" else []),
         "--copy-metadata",
         "certifi",
         ROOT / "scripts/desktop_entry.py",
