@@ -82,8 +82,12 @@ def build_host(work):
     return host
 
 
-def freeze(work):
-    host = build_host(work)
+def freeze(work, wine_host):
+    host = build_host(work) if wine_host is None else wine_host.resolve()
+    binary = host.read_bytes()
+    offset = int.from_bytes(binary[60:64], "little")
+    if host.name != "Replay.exe" or binary[offset : offset + 6] != b"PE\0\0\x4c\x01":
+        raise ValueError("Expected the x86 Replay.exe built from this checkout")
     # Keep optional API and development tools out of the frozen application.
     run(
         sys.executable,
@@ -174,11 +178,14 @@ def smoke(path, work, source, ui_only):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "dist/desktop")
+    parser.add_argument("--wine-host", type=Path, help="Reuse Replay.exe from the Docker host stage of this revision")
     parser.add_argument("--from", type=Path, dest="source", help="Local copies of spchapi.exe and lhttsrur.exe")
     parser.add_argument(
         "--ui-only", action="store_true", help="Only test Tk. Such artifacts must not be published as verified."
     )
     args = parser.parse_args()
+    if OS == "windows" and args.wine_host is not None:
+        parser.error("Windows uses the native .NET host.")
     if OS == "linux" and ARCH != "x64":
         parser.error("Linux desktop builds currently require x86-64.")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -189,7 +196,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="replay-build-") as directory:
         work = Path(directory)
         package = work / f"{stem}.zip"
-        archive(freeze(work), package)
+        archive(freeze(work, args.wine_host), package)
         smoke(package, work, args.source.resolve() if args.source else None, args.ui_only)
         digest = sha(package)
         meta = dict(
