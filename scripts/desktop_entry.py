@@ -1,20 +1,21 @@
 """PyInstaller entry point. Desktop builds never start Granian or the HTTP client."""
 
 import argparse
+import io
 import os
 import sys
 import tkinter as tk
+import wave
 from pathlib import Path
 
 import certifi
 
 # PyInstaller does not automatically ship a system CA bundle.
 os.environ.setdefault("SSL_CERT_FILE", certifi.where())
-os.environ.pop("REPLAY_EXTENDED", None)
 
 
 def check(output: Path, source: Path | None, ui_only: bool):
-    from app import fetch, synthesize
+    from app import VOICES, fetch, synthesize
     from app.desktop.runtime import install_wine
     from app.desktop.window import App
 
@@ -25,19 +26,34 @@ def check(output: Path, source: Path | None, ui_only: bool):
         root.update()
         if window.voice.id != "boris" or (window.speed.get(), window.pitch.get()) != ("128", "77"):
             raise RuntimeError("The initial Boris preset is missing")
+        if len(VOICES) != 152 or set(window.tree.get_children()) != VOICES.keys():
+            raise RuntimeError("Incomplete desktop catalog")
         if ui_only:
             output.write_text("ok", encoding="utf-8")
             return
-        fetch("boris", source=source)
+        fetch("all", source=source)
         install_wine()
-        data = synthesize(
-            window.words(), voice=window.voice.id, speed=int(window.speed.get()), pitch=int(window.pitch.get())
-        )
-        window.player.set_audio(data)
-        root.update()
-        if not window.player.peaks:
-            raise RuntimeError("Missing PCM preview")
-        output.write_bytes(data)
+        window._refresh()
+        for key in window.tree.get_children():
+            try:
+                window.tree.selection_set(key)
+                root.update()
+                if window.voice.id != key or window.words() != VOICES[key].pack.example:
+                    raise RuntimeError("Voice selection or language example did not update")
+                data = synthesize(
+                    window.words(), voice=key, speed=int(window.speed.get()), pitch=int(window.pitch.get())
+                )
+                with wave.open(io.BytesIO(data)) as wav:
+                    frames = wav.readframes(wav.getnframes())
+                    if wav.getnchannels() != 1 or wav.getsampwidth() != 2 or len(set(frames)) < 11:
+                        raise RuntimeError("Expected audible 16-bit mono PCM")
+                window.player.set_audio(data)
+                if not window.player.peaks:
+                    raise RuntimeError("Missing PCM preview")
+                if key == "boris":
+                    output.write_bytes(data)
+            except Exception as exc:
+                raise RuntimeError(f"Desktop verification failed for {key}") from exc
     finally:
         window.close()
 

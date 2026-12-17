@@ -117,7 +117,7 @@ def freeze(work, wine_host):
         "--exclude-module",
         "granian",
         "--add-data",
-        f"{ROOT / 'app/resources/catalog/catalog.json'}:app/resources/catalog",
+        f"{ROOT / 'app/resources/catalog'}:app/resources/catalog",
         "--add-data",
         f"{host}:app/resources/native",
         "--copy-metadata",
@@ -182,7 +182,7 @@ def smoke(path, work, source, ui_only):
     if ui_only:
         command.append("--ui-only")
     try:
-        run(*command, env=env, cwd=unpacked, timeout=420)
+        run(*command, env=env, cwd=unpacked, timeout=1080)
     except subprocess.CalledProcessError:
         if output.with_suffix(".log").exists():
             print(output.with_suffix(".log").read_text(encoding="utf-8"), file=sys.stderr)
@@ -200,7 +200,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "dist/desktop")
     parser.add_argument("--wine-host", type=Path, help="Reuse Replay.exe from the Docker host stage of this revision")
-    parser.add_argument("--from", type=Path, dest="source", help="Local copies of spchapi.exe and lhttsrur.exe")
+    parser.add_argument("--from", type=Path, dest="source", help="Directory with all 18 original EXE and ZIP archives")
     parser.add_argument(
         "--ui-only", action="store_true", help="Only test Tk. Such artifacts must not be published as verified."
     )
@@ -229,7 +229,8 @@ def main():
             sha256=digest,
             python=platform.python_version(),
             pyinstaller=version("pyinstaller"),
-            smoke="gui" if args.ui_only else "gui+boris",
+            smoke="gui" if args.ui_only else "gui+all",
+            modes_tested=0 if args.ui_only else 152,
             reference_sha256=None if args.ui_only else REFERENCE,
         )
         shutil.copyfile(package, out / package.name)
