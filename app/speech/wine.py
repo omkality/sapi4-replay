@@ -46,6 +46,29 @@ def wine_env() -> dict[str, str]:
     return env
 
 
+def prepare_prefix(binary: str, env: dict[str, str]) -> None:
+    # A cold Wine install can take longer than a short speech request.
+    # The container entrypoint has already prepared its prefix.
+    if (Path(env["WINEPREFIX"]) / "drive_c/windows/system32/kernel32.dll").is_file():
+        return
+    with tempfile.TemporaryFile() as log:
+        try:
+            subprocess.run(
+                [binary, "wineboot", "-u"],
+                env={**env, "WINEDEBUG": "-all,err+all"},
+                stdin=subprocess.DEVNULL,
+                stdout=log,
+                stderr=log,
+                timeout=180,
+                check=True,
+            )
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
+            log.seek(max(0, log.tell() - 1024))
+            detail = log.read().decode("utf-8", errors="replace").strip().splitlines()
+            reason = detail[-1][:250] if detail else str(exc)
+            raise ReplayError(f"Не удалось подготовить профиль Wine. {reason}") from exc
+
+
 def win(path: Path) -> str:
     return "Z:" + str(path).replace("/", "\\")
 
@@ -62,6 +85,8 @@ def invoke(pack: Pack, speech: Pack, settings: dict, params: dict) -> bytes:
         host = Path(os.environ.get("REPLAY_HOST", NATIVE / "Replay.exe"))
         if not host.is_file():
             raise ReplayError("Не найден Replay.exe. Собери x86-хост или укажи путь в REPLAY_HOST.")
+        binary = wine_binary()
+        prepare_prefix(binary, env)
         if pack.profile:
             env.update(LANG="ru_RU.UTF-8", LC_ALL="ru_RU.UTF-8")
             roaming = Path(env["WINEPREFIX"]) / "drive_c/users/wine/AppData/Roaming"
@@ -91,7 +116,7 @@ def invoke(pack: Pack, speech: Pack, settings: dict, params: dict) -> bytes:
         with (root / "out").open("w+b") as output, (root / "err").open("w+b") as error:
             try:
                 proc = subprocess.run(
-                    [wine_binary(), host, win(request)],
+                    [binary, host, win(request)],
                     stdin=subprocess.DEVNULL,
                     stdout=output,
                     stderr=error,
