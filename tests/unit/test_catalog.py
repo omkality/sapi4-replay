@@ -9,6 +9,8 @@ from app.voices.catalog import PACKS, get_voice, required
 
 
 def test_catalog_is_consistent():
+    assert len(VOICES) == 152
+    assert {"lh-michelle", "ibm-us-reed", "captain", "dictor", "john"} <= VOICES.keys()
     assert sum(len(p.voices) for p in PACKS.values()) == len({UUID(v.mode) for v in VOICES.values()}) == len(VOICES)
     for p in PACKS.values():
         assert all(url.startswith("https://") and url.endswith((".exe", ".zip")) for url in p.urls)
@@ -44,3 +46,9 @@ def test_separate_russian_dictionary():
     keys = settings(PACKS["lhttsrur"])
     assert keys[r"SOFTWARE\L&H\G2P\RUR_N\V3.00"]["Name"] == "RURG2P60.dll"
     assert keys[r"SOFTWARE\L&H\TTS\V6.0\Voice\RUS_R"]["Boris"].lower() == "{" + VOICES["boris"].mode + "}"
+
+
+def test_legacy_english_dll_names_fit_short_registry_buffers():
+    pack = PACKS["lhttsenu"]
+    libraries = [v for entries in settings(pack).values() for v in entries.values() if v.lower().endswith(".dll")]
+    assert libraries and all(name in pack.files and len(name) < 64 for name in libraries)

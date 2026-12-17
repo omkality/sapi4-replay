@@ -4,15 +4,15 @@ set -eu
 cd /
 mkdir -p /bundle
 for path in /usr/lib/wine /usr/lib/i386-linux-gnu/wine /usr/share/wine /usr/share/X11 \
-    /usr/bin/Xvfb /usr/bin/xkbcomp /usr/bin/cabextract /usr/bin/innoextract /usr/bin/unshield \
+    /usr/bin/Xvfb /usr/bin/xkbcomp /usr/bin/cabextract \
     /etc/fonts /usr/share/fontconfig /usr/share/doc/wine32 /usr/share/doc/libwine \
-    /usr/share/doc/cabextract /usr/share/doc/innoextract /usr/share/doc/unshield; do
+    /usr/share/doc/cabextract; do
     cp -a --parents "$path" /bundle/
 done
 # Wine loads some of its Unix libraries dynamically.
 {
     for bin in /usr/lib/wine/wine /usr/lib/wine/wineserver32 /usr/bin/Xvfb /usr/bin/xkbcomp \
-               /usr/bin/cabextract /usr/bin/innoextract /usr/bin/unshield \
+               /usr/bin/cabextract \
                /usr/lib/i386-linux-gnu/wine/i386-unix/*.so \
                /usr/lib/i386-linux-gnu/libX*.so.* /usr/lib/i386-linux-gnu/libfontconfig.so.* \
                /usr/lib/i386-linux-gnu/libasound.so.* /usr/lib/i386-linux-gnu/libfreetype.so.*; do

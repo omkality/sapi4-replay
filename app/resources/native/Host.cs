@@ -16,6 +16,7 @@ namespace Replay {
         public string Folder { get; set; }
         public string Speech { get; set; }
         public string Library { get; set; }
+        public string[] Initializers { get; set; }
         public Guid ClassId { get; set; }
         public Dictionary<string, Dictionary<string, string>> Keys { get; set; }
         public Guid Mode { get; set; }
@@ -25,23 +26,29 @@ namespace Replay {
     }
 
     // Some L&H engines ask for KEY_ALL_ACCESS even when just reading the
-    // voice list. Redirect only this process to a disposable, volatile tree.
+    // voice list. Redirect only this process to a disposable tree.
     internal sealed class Settings : IDisposable {
         [DllImport("advapi32.dll")]
         static extern int RegOverridePredefKey(IntPtr root, IntPtr key);
         static readonly IntPtr Machine = new IntPtr(unchecked((int)0x80000002));
         static readonly IntPtr Classes = new IntPtr(unchecked((int)0x80000000));
+        static readonly IntPtr User = new IntPtr(unchecked((int)0x80000001));
         string name;
         RegistryKey temp;
 
-        static RegistryKey Create(RegistryKey parent, string path) {
-            return parent.CreateSubKey(path, RegistryKeyPermissionCheck.ReadWriteSubTree, RegistryOptions.Volatile);
+        RegistryOptions options;
+        RegistryKey Create(RegistryKey parent, string path) {
+            return parent.CreateSubKey(path, RegistryKeyPermissionCheck.ReadWriteSubTree, options);
         }
 
         public void Apply(Request request) {
             if (request.Session == Guid.Empty)
                 throw new ArgumentException("Session ID required.");
             name = @"Software\Sapi4Replay_" + request.Session.ToString("N");
+            // Third-party initializers create nonvolatile subkeys. Windows will
+            // not allow these under a volatile key. Redirect HKCU as well.
+            bool registering = request.Initializers.Length > 0;
+            options = registering ? RegistryOptions.None : RegistryOptions.Volatile;
             temp = Create(Registry.CurrentUser, name);
             foreach (var item in request.Keys) {
                 using (var sub = Create(temp, item.Key)) {
@@ -49,7 +56,7 @@ namespace Replay {
                         sub.SetValue(pair.Key, pair.Value, RegistryValueKind.String);
                 }
             }
-            foreach (var key in new[] { Machine, Classes }) {
+            foreach (var key in registering ? new[] { Machine, Classes, User } : new[] { Machine, Classes }) {
                 int rc = RegOverridePredefKey(key, temp.Handle.DangerousGetHandle());
                 if (rc != 0)
                     throw new Win32Exception(rc);
@@ -59,6 +66,7 @@ namespace Replay {
         public void Dispose() {
             if (temp == null)
                 return;
+            RegOverridePredefKey(User, IntPtr.Zero);
             RegOverridePredefKey(Classes, IntPtr.Zero);
             RegOverridePredefKey(Machine, IntPtr.Zero);
             temp.Dispose();
@@ -82,6 +90,20 @@ namespace Replay {
 
         delegate int GetFactory(ref Guid cls, ref Guid iid, out IntPtr factory);
         delegate int Make(IntPtr fac, IntPtr outer, ref Guid iid, out IntPtr obj);
+        delegate int RegisterServer();
+
+        static void Initialize(string name) {
+            IntPtr library = LoadLibraryEx(Path.GetFullPath(name), IntPtr.Zero, 0x900);
+            if (library == IntPtr.Zero)
+                throw new Win32Exception();
+            IntPtr address = GetProcAddress(library, "DllRegisterServer");
+            if (address == IntPtr.Zero)
+                throw new InvalidDataException("Missing initializer for " + name);
+            var register = (RegisterServer)Marshal.GetDelegateForFunctionPointer(address, typeof(RegisterServer));
+            int status = register();
+            if (status < 0)
+                throw new COMException("Initialization failed for " + name, status);
+        }
 
         // Call IClassFactory::CreateInstance directly. The old L&H factory
         // does not support the additional queries made by the CLR wrapper.
@@ -111,21 +133,21 @@ namespace Replay {
             }
         }
 
-        static void Say(ICentral voice, Sink sink, string words) {
+        static void Say(ICentral voice, Sink sink, string words, IntPtr bufferSink) {
             var data = new SData { Buffer = Marshal.StringToCoTaskMemUni(words),
                                    Size = checked((uint)(words.Length + 1) * 2) };
             try {
                 sink.Started = sink.Stopped = false;
                 var clock = Stopwatch.StartNew();
-                voice.TextData(0, 0, data, IntPtr.Zero, new Guid("E4963D40-C743-11cd-80E5-00AA003E4B50"));
-                while (!sink.Stopped) {
+                voice.TextData(0, 0, data, bufferSink, typeof(IBufferSink).GUID);
+                // Captain and Chatterbox send AudioStop for individual fragments.
+                while (!sink.Stopped || (bufferSink != IntPtr.Zero && unchecked(Environment.TickCount - sink.LastStop) < 450)) {
                     Application.DoEvents();
                     if (clock.ElapsedMilliseconds > 45000) {
                         voice.AudioReset();
                         throw new TimeoutException("AudioStop timed out.");
                     }
-                    if (!sink.Stopped)
-                        MsgWaitForMultipleObjectsEx(0, IntPtr.Zero, 20, 0x04FF, 4);
+                    MsgWaitForMultipleObjectsEx(0, IntPtr.Zero, 20, 0x04FF, 4);
                 }
                 if (!sink.Started)
                     throw new InvalidDataException("No AudioStart.");
@@ -139,11 +161,12 @@ namespace Replay {
             voice.ModeGet(out selected);
             if (selected.Id != req.Mode)
                 throw new InvalidDataException("SAPI returned another voice.");
-            if (req.Speed.HasValue)
+            if (req.Speed.GetValueOrDefault() > 0)
                 ((IAttrs)voice).SpeedSet(req.Speed.Value);
-            if (req.Pitch.HasValue)
+            if (req.Pitch.GetValueOrDefault() > 0)
                 ((IAttrs)voice).PitchSet(req.Pitch.Value);
-            file.RealTimeSet(65535);
+            bool fragmented = req.Library == "captain.dll" || req.Library == "cb.dll";
+            file.RealTimeSet((ushort)(fragmented ? 1000 : 65535));
             file.Set(path, 1);
             var sink = new Sink();
             uint key;
@@ -153,12 +176,17 @@ namespace Replay {
             } finally {
                 Marshal.Release(ptr);
             }
+            IntPtr bufferSink = fragmented
+                ? Marshal.GetComInterfaceForObject(new BufferSink(), typeof(IBufferSink)) : IntPtr.Zero;
             try {
                 foreach (string part in req.Text)
-                    Say(voice, sink, part);
+                    Say(voice, sink, part, bufferSink);
                 file.Flush();
             } finally {
-                voice.UnRegister(key);
+                if (fragmented)
+                    Marshal.Release(bufferSink);
+                else
+                    voice.UnRegister(key);
                 GC.KeepAlive(sink);
             }
         }
@@ -177,6 +205,8 @@ namespace Replay {
                 try {
                     file = Create<IAudioFile>(req.Speech, new Guid("D4623720-E4B9-11CF-8D56-00A0C9034A7E"));
                     keys.Apply(req);
+                    foreach (string name in req.Initializers)
+                        Initialize(name);
                     modes = Create<ITtsEnum>(req.Library, req.ClassId);
                     if (req.Mode == Guid.Empty) {
                         Mode item;

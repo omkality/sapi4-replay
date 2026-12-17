@@ -1,7 +1,6 @@
 """Manifest of the original installers and SAPI 4 mode IDs."""
 
 import json
-import os
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import NamedTuple, NotRequired, TypedDict
@@ -67,10 +66,9 @@ class Voice:
     pitch: Limits
 
 
-def load_packs(*, extended: bool = False) -> dict[str, Pack]:
+def load_packs() -> dict[str, Pack]:
     data = json.loads((CATALOG / "catalog.json").read_text(encoding="utf-8"))
-    if extended:
-        data.update(json.loads((CATALOG / "extra.json").read_text(encoding="utf-8")))
+    data.update(json.loads((CATALOG / "extra.json").read_text(encoding="utf-8")))
     return {key: Pack(key, **item) for key, item in data.items()}
 
 
@@ -81,7 +79,7 @@ def localized(pack: Pack, item: Mode) -> Pack:
     return pack
 
 
-PACKS = load_packs(extended=os.environ.get("REPLAY_EXTENDED") == "1")
+PACKS = load_packs()
 VOICES = {
     key: Voice(key, item["name"], item["mode"], localized(pack, item), Limits(*item["speed"]), Limits(*item["pitch"]))
     for pack in PACKS.values()

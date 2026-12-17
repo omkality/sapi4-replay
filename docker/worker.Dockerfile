@@ -12,7 +12,7 @@ COPY --from=compiler /build/host.exe /Replay.exe
 
 FROM --platform=$RUNTIME_PLATFORM ${PYTHON_BASE} AS runtime
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-    wine32 xvfb cabextract innoextract unshield && rm -rf /var/lib/apt/lists/*
+    wine32 xvfb cabextract && rm -rf /var/lib/apt/lists/*
 ENV WINEARCH=win32 WINEDEBUG=-all DISPLAY=:93 WINEDLLOVERRIDES="mscoree,mshtml=" \
     PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
@@ -42,7 +42,7 @@ USER 10001:10001
 FROM wine AS replay
 USER root
 RUN install -d -o 10001 -g 10001 -m 755 /data /ipc && touch /data/.replay /ipc/.replay
-ENV SAPI4_REPLAY_HOME=/data REPLAY_EXTENDED=1 REPLAY_HOST=/app/host.exe \
+ENV SAPI4_REPLAY_HOME=/data REPLAY_HOST=/app/host.exe \
     REPLAY_WINE_BIN=/usr/lib/wine/wine REPLAY_PREFIX=/tmp/user/prefix
 COPY app/ /app/app/
 COPY docker/entrypoint.sh /app/entrypoint.sh

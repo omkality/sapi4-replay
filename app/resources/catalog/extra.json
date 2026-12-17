@@ -103,14 +103,14 @@
       "CLSID\\{534DE780-A7C7-11d1-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enuvf160.dll",
+        "Name": "enuvf160.dll",
         "Version": "V6.00",
         "Voice Type": "Female"
       },
       "CLSID\\{534DE781-A7C7-11d1-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enuvm160.dll",
+        "Name": "enuvm160.dll",
         "Version": "V6.00",
         "Voice Type": "Male"
       },
@@ -118,14 +118,14 @@
         "Command": "Text",
         "Description": "Normal Text Processing",
         "Manufacturer": "Lernout & Hauspie",
-        "Name": "{folder}\\enutxt60.dll",
+        "Name": "enutxt60.dll",
         "Version": "V6.00"
       },
       "CLSID\\{534DE783-A7C7-11d1-B17B-0020AFED142E}\\MiscInfo": {
         "Command": "EMail",
         "Description": "E-Mail Pre-Processing",
         "Manufacturer": "Lernout & Hauspie",
-        "Name": "{folder}\\enueml60.dll",
+        "Name": "enueml60.dll",
         "Version": "V6.00"
       },
       "CLSID\\{5FB67320-BF4B-11d1-AF19-444553540000}\\InprocServer32": {
@@ -134,7 +134,7 @@
       "CLSID\\{83754520-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "1",
         "Voice Type": "Male"
@@ -142,7 +142,7 @@
       "CLSID\\{83754521-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "2",
         "Voice Type": "Male"
@@ -150,7 +150,7 @@
       "CLSID\\{83754522-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "3",
         "Voice Type": "Male"
@@ -158,7 +158,7 @@
       "CLSID\\{83754523-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "4",
         "Voice Type": "Male"
@@ -166,7 +166,7 @@
       "CLSID\\{83754524-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "5",
         "Voice Type": "Male"
@@ -174,7 +174,7 @@
       "CLSID\\{83754525-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Elderly",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "6",
         "Voice Type": "Male"
@@ -182,7 +182,7 @@
       "CLSID\\{83754526-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "7",
         "Voice Type": "Male"
@@ -190,7 +190,7 @@
       "CLSID\\{83754527-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "8",
         "Voice Type": "Male"
@@ -198,7 +198,7 @@
       "CLSID\\{83754528-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "9",
         "Voice Type": "Female"
@@ -206,29 +206,29 @@
       "CLSID\\{83754529-2D50-11d2-B17B-0020AFED142E}\\MiscInfo": {
         "Age": "Adult",
         "Data File": "None",
-        "Name": "{folder}\\enutv160.dll",
+        "Name": "enutv160.dll",
         "Version": "V6.00",
         "Voice ID": "10",
         "Voice Type": "Female"
       },
       "CLSID\\{952AEA80-26CB-11d2-AF19-444553540000}\\InprocServer32": {
-        "": "{folder}\\lhsapi40.dll",
+        "": "lhsapi40.dll",
         "ThreadingModel": "Apartment"
       },
       "SOFTWARE\\L&H\\G2P\\ENG_USA\\V3.00": {
         "Current Version": "3.0",
         "Language": "American English",
-        "Name": "{folder}\\enug2p60.dll",
+        "Name": "enug2p60.dll",
         "Original Language": "American English",
         "TTS Version": "V6.00"
       },
       "SOFTWARE\\L&H\\TTS\\V6.0\\Core": {
-        "TTS Manager": "{folder}\\ttsmgr60.dll",
+        "TTS Manager": "ttsmgr60.dll",
         "UDCT Version": "6.00",
-        "User Dictionary Engine": "{folder}\\ttsdct60.dll"
+        "User Dictionary Engine": "ttsdct60.dll"
       },
       "SOFTWARE\\L&H\\TTS\\V6.0\\Engines": {
-        "American English": "{folder}\\enuct260.dll"
+        "American English": "enuct260.dll"
       },
       "SOFTWARE\\L&H\\TTS\\V6.0\\TPP\\ENG_USA": {
         "CTX_EMAIL": "{534DE783-A7C7-11d1-B17B-0020AFED142E}",
