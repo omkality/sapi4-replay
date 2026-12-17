@@ -35,7 +35,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-24.04, macos-15-intel, macos-15]
+        os: [windows-latest, ubuntu-24.04, macos-15, macos-15-intel]
+        # The Intel runner stalls in wineboot. Keep the same strict smoke
+        # test available for diagnosing it without shipping an unchecked ZIP.
+        test_intel:
+          - ${{ vars.REPLAY_TEST_INTEL_MAC == 'true' }}
+        exclude:
+          - os: macos-15-intel
+            test_intel: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3

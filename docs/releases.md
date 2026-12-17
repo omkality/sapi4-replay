@@ -15,4 +15,6 @@ uv run --no-sync python scripts/build_desktop.py
 
 Автоматическая сборка описана в [Desktop](../.github/workflows/desktop.yml). Она запускается на Windows, Linux и macOS при изменениях в `dev`. Задание `wine-host` собирает 32-битный адаптер из текущей ревизии один раз. Linux и macOS получают его через `--wine-host build/host/Replay.exe`. Windows отдельно компилирует адаптер .NET.
 
+В [0.3.0](https://github.com/omkality/sapi4-replay/releases/tag/desktop-v0.3.0) прошли проверку Windows x64, Linux x64 и macOS на Apple Silicon. На [раннере Intel Mac](https://github.com/omkality/sapi4-replay/actions/runs/50029039130/job/154221979987) запуск `wineboot` превысил 180 секунд. Для повторной диагностики задай переменную репозитория `REPLAY_TEST_INTEL_MAC=true` перед следующей сборкой. Проверка на Intel использует тот же эталон Бориса. Если проверка не проходит, задание завершается с ошибкой и не загружает ZIP.
+
 В ZIP нет каталога пользователя, архивов синтезаторов или запущенного HTTP-сервера. Для распространения macOS-сборок учитывай требования подписи и нотарификации. Сертификаты разработчика в проект не входят.
