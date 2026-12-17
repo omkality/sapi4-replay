@@ -21,7 +21,7 @@ include = ["app*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-app = ["resources/catalog/*.json", "resources/native/*.cs", "resources/native/*.cpp"]
+app = ["resources/catalog/*.json", "resources/native/*.cs", "resources/native/*.cpp", "resources/native/*.manifest"]
 
 [dependency-groups]
 bundle = [
