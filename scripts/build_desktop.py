@@ -1,0 +1,214 @@
+"""Create and smoke-test a native GUI ZIP on the current operating system."""
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+import zipfile
+from importlib.metadata import version
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+NAME = "SAPI4Replay"
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+REFERENCE = "04ae72daf2cf5ba1d8d70583d42a95cd5d1986f7e7d9ab7993e63275ee16ff0e"
+OS = {"win32": "windows", "linux": "linux", "darwin": "macos"}[sys.platform]
+ARCH = {"amd64": "x64", "x86_64": "x64", "arm64": "arm64", "aarch64": "arm64"}[platform.machine().lower()]
+
+
+def run(*args, **kwargs):
+    subprocess.run(args, check=True, **kwargs)
+
+
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def build_host(work):
+    host = work / "Replay.exe"
+    native = ROOT / "app/resources/native"
+    if OS == "windows":
+        csc = Path(os.environ["SystemRoot"]) / "Microsoft.NET/Framework/v4.0.30319/csc.exe"
+        run(
+            csc,
+            "/nologo",
+            "/codepage:65001",
+            "/optimize+",
+            "/platform:x86",
+            "/target:exe",
+            "/r:System.Windows.Forms.dll",
+            "/r:System.Web.Extensions.dll",
+            f"/out:{host}",
+            native / "Host.cs",
+            native / "Sapi4.cs",
+        )
+    elif compiler := shutil.which("i686-w64-mingw32-g++-posix") or shutil.which("i686-w64-mingw32-g++"):
+        run(
+            compiler,
+            "-std=c++17",
+            "-Os",
+            "-static",
+            "-s",
+            "-municode",
+            "-o",
+            host,
+            native / "WineHost.cpp",
+            "-lole32",
+            "-luuid",
+            "-ladvapi32",
+        )
+    else:
+        run(
+            "docker",
+            "build",
+            "--target",
+            "host",
+            "--output",
+            f"type=local,dest={work}",
+            "-f",
+            "docker/worker.Dockerfile",
+            ".",
+            cwd=ROOT,
+        )
+    if not host.is_file():
+        raise RuntimeError("Missing x86 helper")
+    return host
+
+
+def freeze(work):
+    host = build_host(work)
+    # Keep optional API and development tools out of the frozen application.
+    run(
+        sys.executable,
+        "-m",
+        "PyInstaller",
+        "--noconfirm",
+        "--clean",
+        "--onedir",
+        "--windowed",
+        "--noupx",
+        "--name",
+        NAME,
+        "--specpath",
+        work,
+        "--workpath",
+        work / "build",
+        "--distpath",
+        work / "dist",
+        "--paths",
+        ROOT,
+        "--exclude-module",
+        "app.api",
+        "--exclude-module",
+        "app.worker",
+        "--exclude-module",
+        "litestar",
+        "--exclude-module",
+        "granian",
+        "--add-data",
+        f"{ROOT / 'app/resources/catalog/catalog.json'}:app/resources/catalog",
+        "--add-data",
+        f"{host}:app/resources/native",
+        "--copy-metadata",
+        "certifi",
+        ROOT / "scripts/desktop_entry.py",
+        cwd=ROOT,
+    )
+    return work / "dist" / (NAME + ".app" if OS == "macos" else NAME)
+
+
+def archive(app, path):
+    if OS == "macos":
+        run("ditto", "-c", "-k", "--keepParent", app, path)
+    else:
+        with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as target:
+            for file in sorted(app.rglob("*")):
+                if file.is_file():
+                    target.write(file, file.relative_to(app.parent).as_posix())
+    with zipfile.ZipFile(path) as result:
+        if result.testzip():
+            raise RuntimeError("Corrupt release archive")
+
+
+def smoke(path, work, source, ui_only):
+    unpacked = work / "check"
+    unpacked.mkdir()
+    if OS == "macos":
+        run("ditto", "-x", "-k", path, unpacked)
+        program = unpacked / (NAME + ".app") / "Contents/MacOS" / NAME
+    elif OS == "windows":
+        with zipfile.ZipFile(path) as package:
+            package.extractall(unpacked)
+        program = unpacked / NAME / (NAME + ".exe")
+    else:
+        run("unzip", "-q", path, "-d", unpacked)
+        program = unpacked / NAME / NAME
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("REPLAY_", "PYTHON", "SAPI4_"))}
+    env["SAPI4_REPLAY_HOME"] = str(work / "voices")
+    output = work / "reference.wav"
+    command = [program, "--smoke-test", output]
+    if source:
+        command.extend(["--from", source])
+    if ui_only:
+        command.append("--ui-only")
+    try:
+        run(*command, env=env, cwd=unpacked, timeout=420)
+    except subprocess.CalledProcessError:
+        if output.with_suffix(".log").exists():
+            print(output.with_suffix(".log").read_text(encoding="utf-8"), file=sys.stderr)
+        raise
+    if ui_only:
+        if output.read_bytes() != b"ok":
+            raise RuntimeError("GUI smoke test failed")
+    elif sha(output) != REFERENCE:
+        raise RuntimeError(f"Boris did not match the reference WAV: {sha(output)}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/desktop")
+    parser.add_argument("--from", type=Path, dest="source", help="Local copies of spchapi.exe and lhttsrur.exe")
+    parser.add_argument(
+        "--ui-only", action="store_true", help="Only test Tk. Such artifacts must not be published as verified."
+    )
+    args = parser.parse_args()
+    if OS == "linux" and ARCH != "x64":
+        parser.error("Linux desktop builds currently require x86-64.")
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    out = args.output.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    suffix = "-ui-only" if args.ui_only else ""
+    stem = f"{NAME}-{VERSION}-{OS}-{ARCH}{suffix}"
+    with tempfile.TemporaryDirectory(prefix="replay-build-") as directory:
+        work = Path(directory)
+        package = work / f"{stem}.zip"
+        archive(freeze(work), package)
+        smoke(package, work, args.source.resolve() if args.source else None, args.ui_only)
+        digest = sha(package)
+        meta = dict(
+            version=VERSION,
+            revision=commit,
+            platform=f"{OS}-{ARCH}",
+            file=package.name,
+            bytes=package.stat().st_size,
+            sha256=digest,
+            python=platform.python_version(),
+            pyinstaller=version("pyinstaller"),
+            smoke="gui" if args.ui_only else "gui+boris",
+            reference_sha256=None if args.ui_only else REFERENCE,
+        )
+        shutil.copyfile(package, out / package.name)
+        (out / f"{stem}.zip.sha256").write_text(f"{digest}  {package.name}\n", encoding="ascii", newline="\n")
+        (out / f"{stem}.release.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print(json.dumps(meta))
+
+
+if __name__ == "__main__":
+    main()
