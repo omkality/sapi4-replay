@@ -12,7 +12,7 @@
   <img src="docs/readme/replay.png" width="920" alt="Настольный SAPI4 Replay с голосом Boris и волной готовой записи">
 </p>
 
-[Скачать приложение](https://github.com/omkality/sapi4-replay/releases/latest) · [Архивы голосов](https://github.com/omkality/sapi4-replay/releases/tag/voices-v1.0.0) · [Каталог голосов](docs/voices.md) · [Проверки](docs/voices.md#проверки-для-разработки)
+[Скачать приложение](https://github.com/omkality/sapi4-replay/releases/latest) · [Архивы голосов](https://github.com/omkality/sapi4-replay/releases/tag/voices-v1.0.0) · [Каталог голосов](docs/voices.md) · [Проверки](docs/voices.md#проверки-для-разработки) · [Сборка и релизы](docs/releases.md)
 
 ## Настольное приложение
 

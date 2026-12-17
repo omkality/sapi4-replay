@@ -10,6 +10,12 @@ on:
       - "uv.lock"
       - ".github/workflows/desktop.yml"
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag:
+        description: Desktop version tag supplied by the release workflow
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -32,6 +38,8 @@ jobs:
     name: Bundle (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    env:
+      REPLAY_DESKTOP_TAG: ${{ inputs.tag }}
     strategy:
       fail-fast: false
       matrix:
@@ -39,7 +47,7 @@ jobs:
         # The Intel runner stalls in wineboot. Keep the same strict smoke
         # test available for diagnosing it without shipping an unchecked ZIP.
         test_intel:
-          - ${{ vars.REPLAY_TEST_INTEL_MAC == 'true' }}
+          - ${{ !inputs.tag && vars.REPLAY_TEST_INTEL_MAC == 'true' }}
         exclude:
           - os: macos-15-intel
             test_intel: false
@@ -74,7 +82,7 @@ jobs:
   dev:
     name: Verify dev downloads
     needs: package
-    if: github.ref == 'refs/heads/dev'
+    if: github.ref == 'refs/heads/dev' && !inputs.tag
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     environment:

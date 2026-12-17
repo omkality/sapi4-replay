@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,13 @@ VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["
 REFERENCE = "04ae72daf2cf5ba1d8d70583d42a95cd5d1986f7e7d9ab7993e63275ee16ff0e"
 OS = {"win32": "windows", "linux": "linux", "darwin": "macos"}[sys.platform]
 ARCH = {"amd64": "x64", "x86_64": "x64", "arm64": "arm64", "aarch64": "arm64"}[platform.machine().lower()]
+
+
+def version_from_tag(tag: str) -> str:
+    number = r"(?:0|[1-9][0-9]*)"
+    if not re.fullmatch(rf"desktop-v{number}\.{number}\.{number}(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?", tag):
+        raise ValueError(f"Expected desktop-vX.Y.Z or desktop-vX.Y.Z-rc.1, got {tag!r}")
+    return tag.removeprefix("desktop-v")
 
 
 def run(*args, **kwargs):
@@ -85,12 +93,14 @@ def build_host(work):
     return host
 
 
-def freeze(work, wine_host):
+def freeze(work, wine_host, desktop_version):
     host = build_host(work) if wine_host is None else wine_host.resolve()
     binary = host.read_bytes()
     offset = int.from_bytes(binary[60:64], "little")
     if host.name != "Replay.exe" or binary[offset : offset + 6] != b"PE\0\0\x4c\x01":
         raise ValueError("Expected the x86 Replay.exe built from this checkout")
+    version_file = work / "desktop-version.txt"
+    version_file.write_text(desktop_version, encoding="ascii")
     # Keep optional API and development tools out of the frozen application.
     run(
         sys.executable,
@@ -119,6 +129,8 @@ def freeze(work, wine_host):
         "litestar",
         "--exclude-module",
         "granian",
+        "--add-data",
+        f"{version_file}:app",
         "--add-data",
         f"{ROOT / 'app/resources/catalog'}:app/resources/catalog",
         "--add-data",
@@ -164,7 +176,7 @@ def stop_test_wine(work):
         subprocess.run([server, "-w"], env=env, timeout=15, check=False)
 
 
-def smoke(path, work, source, ui_only):
+def smoke(path, work, source, ui_only, desktop_version):
     unpacked = work / "check"
     unpacked.mkdir()
     if OS == "macos":
@@ -179,6 +191,7 @@ def smoke(path, work, source, ui_only):
         program = unpacked / NAME / NAME
     env = {k: v for k, v in os.environ.items() if not k.startswith(("REPLAY_", "PYTHON", "SAPI4_"))}
     env["SAPI4_REPLAY_HOME"] = str(work / "voices")
+    env["REPLAY_EXPECTED_VERSION"] = desktop_version
     output = work / "reference.wav"
     command = [program, "--smoke-test", output]
     if source:
@@ -217,15 +230,17 @@ def main():
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     suffix = "-ui-only" if args.ui_only else ""
-    stem = f"{NAME}-{VERSION}-{OS}-{ARCH}{suffix}"
+    tag = os.environ.get("REPLAY_DESKTOP_TAG")
+    desktop_version = version_from_tag(tag) if tag else VERSION
+    stem = f"{NAME}-{desktop_version}-{OS}-{ARCH}{suffix}"
     with tempfile.TemporaryDirectory(prefix="replay-build-") as directory:
         work = Path(directory)
         package = work / f"{stem}.zip"
-        archive(freeze(work, args.wine_host), package)
-        smoke(package, work, args.source.resolve() if args.source else None, args.ui_only)
+        archive(freeze(work, args.wine_host, desktop_version), package)
+        smoke(package, work, args.source.resolve() if args.source else None, args.ui_only, desktop_version)
         digest = sha(package)
         meta = dict(
-            version=VERSION,
+            version=desktop_version,
             revision=commit,
             platform=f"{OS}-{ARCH}",
             file=package.name,

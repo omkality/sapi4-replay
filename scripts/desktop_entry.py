@@ -25,10 +25,12 @@ def select_voice(window, key, example):
 def check(output: Path, source: Path | None, ui_only: bool):
     import tkinter as tk
 
-    from app import VOICES, fetch, synthesize
+    from app import VOICES, __version__, fetch, synthesize
     from app.desktop.runtime import install_wine
     from app.desktop.window import App
 
+    if __version__ != os.environ.get("REPLAY_EXPECTED_VERSION", __version__):
+        raise RuntimeError(f"Unexpected desktop version {__version__}")
     root = tk.Tk()
     root.withdraw()
     window = App(root)
