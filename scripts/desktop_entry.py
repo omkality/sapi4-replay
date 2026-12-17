@@ -14,6 +14,18 @@ import certifi
 os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 
 
+def select_voice(window, key, example):
+    # A withdrawn Aqua window can defer <<TreeviewSelect>> past update().
+    # Run the same bound handler synchronously and check the resulting editor.
+    window.tree.selection_set(key)
+    window._changed_voice(None)
+    window.root.update()
+    if window.tree.selection() != (key,) or window.voice.id != key:
+        raise RuntimeError(f"Expected {key}, tree={window.tree.selection()}, editor={window.voice.id}")
+    if window.words() != example:
+        raise RuntimeError(f"Example did not update for {key}: {window.words()!r}")
+
+
 def check(output: Path, source: Path | None, ui_only: bool):
     from app import VOICES, fetch, synthesize
     from app.desktop.runtime import install_wine
@@ -28,6 +40,8 @@ def check(output: Path, source: Path | None, ui_only: bool):
             raise RuntimeError("The initial Boris preset is missing")
         if len(VOICES) != 152 or set(window.tree.get_children()) != VOICES.keys():
             raise RuntimeError("Incomplete desktop catalog")
+        for key in ("svetlana", "ibm-us-reed", "boris"):
+            select_voice(window, key, VOICES[key].pack.example)
         if ui_only:
             output.write_text("ok", encoding="utf-8")
             return
@@ -36,10 +50,7 @@ def check(output: Path, source: Path | None, ui_only: bool):
         window._refresh()
         for key in window.tree.get_children():
             try:
-                window.tree.selection_set(key)
-                root.update()
-                if window.voice.id != key or window.words() != VOICES[key].pack.example:
-                    raise RuntimeError("Voice selection or language example did not update")
+                select_voice(window, key, VOICES[key].pack.example)
                 data = synthesize(
                     window.words(), voice=key, speed=int(window.speed.get()), pitch=int(window.pitch.get())
                 )

@@ -31,3 +31,18 @@ def test_no_wine_cleanup_for_ui_only(isolated_server, tmp_path):
     run, _ = isolated_server
     build_desktop.stop_test_wine(tmp_path)
     run.assert_not_called()
+
+
+def test_hidden_tree_selection_without_deferred_tk_event(monkeypatch):
+    from scripts.desktop_entry import select_voice
+
+    window = Mock()
+    window.voice.id = "boris"
+    window.tree.selection.return_value = ("svetlana",)
+    window.words.return_value = "Пример"
+    window._changed_voice.side_effect = lambda _: setattr(window.voice, "id", window.tree.selection()[0])
+    select_voice(window, "svetlana", "Пример")
+    window.tree.selection_set.assert_called_once_with("svetlana")
+    window.words.return_value = "Old text"
+    with pytest.raises(RuntimeError, match="Example did not update"):
+        select_voice(window, "svetlana", "Пример")
