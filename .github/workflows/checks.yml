@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# Only consecutive dev pushes share a group. Release checks run independently.
+concurrency:
+  group: checks-${{ github.event_name == 'push' && github.ref == 'refs/heads/dev' && 'dev' || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
@@ -41,3 +46,14 @@ jobs:
         run: docker compose build
       - if: github.event_name != 'pull_request'
         run: uv run --frozen pytest --containers -m containers -q -x
+
+  dev:
+    name: Record verified dev revision
+    needs: [test, docker]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    environment:
+      name: dev
+      url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - run: echo "Python and Docker checks passed for [${GITHUB_SHA:0:7}]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)." >> "$GITHUB_STEP_SUMMARY"
